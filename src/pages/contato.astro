@@ -1,161 +1,203 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Social from '../components/Social.astro';
 ---
 
-<Layout title="Contato | Arquitetura & Interiores">
+<Layout
+  title="Contato | Arquitetura, Interiores, Reformas e Jardim"
+  description="Entre em contato com a equipe editorial do portal Arquitetura, Interiores, Reformas e Jardim. Dúvidas, sugestões de pauta, anúncios e parcerias editoriais."
+  canonicalUrl="https://mariahelenatorres.com/contato"
+>
   <div class="page">
     <Header active="/contato" />
 
     <section class="contato">
       <h1>Contato</h1>
-      <p class="subtitle">Entre em contato conosco para agendar uma visita ou solicitar um orçamento</p>
+      <p class="subtitle">
+        Entre em contato com nossa redação para dúvidas editoriais, correções, sugestões de pauta ou assuntos institucionais.
+      </p>
 
       <div class="content">
-        <div class="info">
-          <div class="info-item">
-            <div class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-            </div>
-            <div>
-              <h3>Telefone / WhatsApp</h3>
-              <p><a href="tel:+5521984523178">(21) 98452-3178</a></p>
-            </div>
-          </div>
+        <div class="nap-card" itemscope itemtype="https://schema.org/Organization">
+          <h2>Informações de Contato</h2>
 
-          <div class="info-item">
-            <div class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
+          <div class="info">
+            <div class="info-item">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" />
+                </svg>
+              </div>
+              <div>
+                <h3>Portal / Publicação</h3>
+                <p itemprop="name">Arquitetura, Interiores, Reformas e Jardim</p>
+              </div>
             </div>
-            <div>
-              <h3>E-mail</h3>
-              <p><a href="mailto:contato@arquiteturaeinteriores.com">contato@arquiteturaeinteriores.com</a></p>
-            </div>
-          </div>
 
-          <div class="info-item">
-            <div class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
+            <div class="info-item">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <h3>Atendimento</h3>
+                <p>Redação & Equipe Editorial</p>
+                <span class="hours">(Atendimento de segunda a sexta, das 9h às 18h)</span>
+              </div>
             </div>
-            <div>
-              <h3>Localização</h3>
-              <p>Rio de Janeiro - RJ - Brasil</p>
-            </div>
-          </div>
 
-          <div class="info-item">
-            <div class="icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-            </div>
-            <div>
-              <h3>Horário de Atendimento</h3>
-              <p>Segunda a Sexta: 9h às 18h</p>
+            <div class="info-item">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+              </div>
+              <div>
+                <h3>E-mail Oficial</h3>
+                <p><a href="mailto:projetosmautex@gmail.com" itemprop="email">projetosmautex@gmail.com</a></p>
+              </div>
             </div>
           </div>
         </div>
 
-        <form class="form" onsubmit="event.preventDefault();">
+        <form id="contact-form" class="form">
+          <h2>Envie uma Mensagem</h2>
+
           <div class="form-row">
             <div class="field">
               <label for="nome">Nome</label>
-              <input type="text" id="nome" name="nome" placeholder="Seu nome completo" />
+              <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
             </div>
             <div class="field">
               <label for="email">E-mail</label>
-              <input type="email" id="email" name="email" placeholder="seu@email.com" />
+              <input type="email" id="email" name="email" placeholder="seu@email.com" required />
             </div>
-          </div>
-
-          <div class="field">
-            <label for="telefone">Telefone</label>
-            <input type="tel" id="telefone" name="telefone" placeholder="(21) 99999-9999" />
           </div>
 
           <div class="field">
             <label for="assunto">Assunto</label>
-            <select id="assunto" name="assunto">
-              <option value="">Selecione um assunto</option>
-              <option value="residencial">Projeto Residencial</option>
-              <option value="comercial">Projeto Comercial</option>
-              <option value="design">Design de Mobiliário</option>
-              <option value="consultoria">Consultoria</option>
-              <option value="outro">Outro</option>
+            <select id="assunto" name="assunto" required>
+              <option value="Dúvida Editorial ou Sugestão de Pauta">Dúvida Editorial ou Sugestão de Pauta</option>
+              <option value="Decoração de Interiores e Reforma">Decoração de Interiores e Reforma</option>
+              <option value="Jardim, Gramados e Ferramentas">Jardim, Gramados e Ferramentas</option>
+              <option value="Publicidade e Parcerias">Publicidade e Parcerias</option>
+              <option value="Privacidade e Dados (LGPD)">Privacidade e Dados (LGPD)</option>
+              <option value="Outro Assunto">Outro Assunto</option>
             </select>
           </div>
 
           <div class="field">
             <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva seu projeto ou dúvida..."></textarea>
+            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem, dúvida ou sugestão..." required></textarea>
           </div>
 
+          <p class="privacy-note">
+            Ao enviar esta mensagem, você concorda com o tratamento dos seus dados conforme nossa <a href="/politica-de-privacidade">Política de Privacidade e Transparência</a>.
+          </p>
+
           <button type="submit">Enviar Mensagem</button>
+
+          <div id="contact-feedback" class="feedback-box" role="status" aria-live="polite" hidden>
+            <strong>Mensagem preparada para envio!</strong>
+            <p>
+              Abrimos seu aplicativo de e-mail endereçado para <a href="mailto:projetosmautex@gmail.com">projetosmautex@gmail.com</a>. Caso prefira, você também pode copiar e enviar sua mensagem diretamente para esse endereço — nossa equipe responde em até 1 dia útil.
+            </p>
+          </div>
         </form>
       </div>
     </section>
-
-    <Social />
   </div>
 </Layout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('contact-feedback');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const nome = String(data.get('nome') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const assunto = String(data.get('assunto') || 'Contato pelo Portal').trim();
+    const mensagem = String(data.get('mensagem') || '').trim();
+
+    if (!nome || !email || !mensagem) return;
+
+    const subject = encodeURIComponent(`[Portal] ${assunto} — ${nome}`);
+    const body = encodeURIComponent(
+      `Nome: ${nome}\nE-mail: ${email}\nAssunto: ${assunto}\n\nMensagem:\n${mensagem}`
+    );
+
+    if (feedback) feedback.hidden = false;
+    window.location.href = `mailto:projetosmautex@gmail.com?subject=${subject}&body=${body}`;
+    form.reset();
+  });
+</script>
 
 <style>
   .page {
     max-width: 1272px;
     margin: 0 auto;
-    padding-top: 90px;
-    padding-bottom: 80px;
+    padding: 90px 20px 60px;
   }
 
   .contato h1 {
-    margin: 24px 0 4px;
-    font-size: 32px;
+    margin: 28px 0 6px;
+    font-size: 34px;
     font-weight: 400;
-    color: #4f4a45;
-    letter-spacing: 2px;
+    color: #333533;
+    letter-spacing: 1.5px;
   }
 
   .subtitle {
-    margin: 0 0 36px;
-    font-size: 15px;
-    color: #8a847d;
+    margin: 0 0 40px;
+    font-size: 16px;
+    color: #6f6a64;
   }
 
   .content {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    margin-bottom: 50px;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 52px;
+    margin-bottom: 30px;
+    align-items: start;
   }
 
-  /* Info cards */
+  .nap-card {
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 3px solid #364D3E;
+    padding: 32px 30px;
+  }
+
+  .nap-card h2,
+  .form h2 {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: 400;
+    color: #333533;
+  }
+
   .info {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 24px;
   }
 
   .info-item {
     display: flex;
-    gap: 18px;
+    gap: 16px;
     align-items: flex-start;
   }
 
   .icon {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    background: #f3f0eb;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    background: #eef2ef;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -163,34 +205,44 @@ import Social from '../components/Social.astro';
   }
 
   .icon svg {
-    width: 22px;
-    height: 22px;
-    color: #9a8f82;
+    width: 20px;
+    height: 20px;
+    color: #364D3E;
   }
 
   .info-item h3 {
-    margin: 0 0 2px;
-    font-size: 16px;
-    font-weight: 400;
-    color: #4f4a45;
+    margin: 0 0 3px;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8a8278;
   }
 
   .info-item p {
     margin: 0;
-    font-size: 15px;
-    color: #6f6a64;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333533;
+    font-weight: 400;
+  }
+
+  .hours {
+    display: block;
+    margin-top: 4px;
+    font-size: 13.5px;
+    color: #7a746c;
   }
 
   .info-item a {
-    color: #6f6a64;
+    color: #333533;
     transition: color 0.2s;
   }
 
   .info-item a:hover {
-    color: #9a8f82;
+    color: #B86B4B;
   }
 
-  /* Form */
   .form {
     display: flex;
     flex-direction: column;
@@ -212,20 +264,20 @@ import Social from '../components/Social.astro';
   .field label {
     font-size: 13px;
     font-weight: 400;
-    color: #6f6a64;
-    letter-spacing: 0.5px;
+    color: #5a5550;
+    letter-spacing: 0.4px;
   }
 
   .field input,
   .field select,
   .field textarea {
-    padding: 10px 14px;
+    padding: 11px 14px;
     border: 1px solid #ddd9d3;
     background: #faf9f7;
     font-family: inherit;
     font-size: 15px;
     font-weight: 300;
-    color: #4f4a45;
+    color: #333533;
     outline: none;
     transition: border-color 0.2s;
   }
@@ -233,34 +285,80 @@ import Social from '../components/Social.astro';
   .field input:focus,
   .field select:focus,
   .field textarea:focus {
-    border-color: #9a8f82;
+    border-color: #364D3E;
   }
 
   .field textarea {
     resize: vertical;
   }
 
+  .privacy-note {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #7a746c;
+  }
+
+  .privacy-note a {
+    color: #364D3E;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
   button[type="submit"] {
     align-self: flex-start;
-    padding: 12px 40px;
-    background: #4f4a45;
+    padding: 13px 38px;
+    background: #364D3E;
     color: #fff;
     border: none;
     font-family: inherit;
     font-size: 15px;
-    font-weight: 300;
-    letter-spacing: 1px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
     cursor: pointer;
     transition: background 0.2s;
   }
 
   button[type="submit"]:hover {
-    background: #9a8f82;
+    background: #B86B4B;
+  }
+
+  .feedback-box[hidden] {
+    display: none !important;
+  }
+
+  .feedback-box {
+    padding: 18px 20px;
+    background: #eef2ef;
+    border: 1px solid #cfdcd3;
+    border-left: 4px solid #364D3E;
+    border-radius: 4px;
+    color: #333533;
+  }
+
+  .feedback-box strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #364D3E;
+    margin-bottom: 6px;
+  }
+
+  .feedback-box p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #4f4a45;
+  }
+
+  .feedback-box a {
+    color: #364D3E;
+    text-decoration: underline;
   }
 
   @media (max-width: 1000px) {
     .page {
-      padding: 30px 16px 60px;
+      padding: 30px 16px 48px;
     }
 
     .content {

@@ -7,12 +7,10 @@ const { active } = Astro.props;
 
 const menu = [
   { label: 'HOME', href: '/' },
-  { label: 'PROJ. RESIDENCIAIS', href: '/proj-residenciais' },
-  { label: 'PROJ. COMERCIAIS', href: '/proj-comerciais' },
-  { label: 'DESIGN', href: '/design' },
-  { label: 'CLIPPING', href: '/clipping' },
-  { label: 'MOSTRAS E CONCURSOS', href: '/mostras-e-concursos' },
-  { label: 'VÍDEOS', href: '/videos' },
+  { label: 'DECORAÇÃO DE INTERIORES', href: '/decoracao-de-interiores' },
+  { label: 'REFORMA', href: '/reforma' },
+  { label: 'JARDIM', href: '/jardim' },
+  { label: 'FERRAMENTAS PARA CASA', href: '/ferramentas-para-casa' },
   { label: 'BLOG', href: '/blog' },
   { label: 'SOBRE NÓS', href: '/sobre' },
   { label: 'CONTATO', href: '/contato' },
@@ -21,16 +19,34 @@ const menu = [
 
 <header class="header">
   <div class="contact">
-    <p class="phone">Tel/Whatsapp: (21) 98452-3178</p>
-    <p>Rio de Janeiro - RJ - Brasil</p>
-    <p>e-mail: <a href="mailto:contato@arquiteturaeinteriores.com">contato@arquiteturaeinteriores.com</a></p>
+    <p class="tagline">Portal Editorial • Arquitetura, Interiores, Reformas e Jardim</p>
+    <p>E-mail: <a href="mailto:projetosmautex@gmail.com">projetosmautex@gmail.com</a></p>
   </div>
-  <a href="/" class="logo">
-    <img src="/logo.svg" alt="Arquitetura & Interiores - Carolina Mendes" />
-  </a>
+
+  <div class="brand-search">
+    <a href="/" class="logo" aria-label="Arquitetura, Interiores, Reformas e Jardim — Página inicial">
+      <img src="/logo.svg" alt="Arquitetura & Interiores — Reformas • Ferramentas • Jardim" width="320" height="80" />
+    </a>
+
+    <form action="/search" method="get" class="header-search" role="search" aria-label="Pesquisar artigos no portal">
+      <input
+        type="search"
+        name="q"
+        placeholder="Buscar decoração, reforma, jardim, ferramentas..."
+        aria-label="Pesquisar no portal"
+        required
+      />
+      <button type="submit" aria-label="Buscar">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+    </form>
+  </div>
 </header>
 
-<nav class="menu">
+<nav class="menu" aria-label="Navegação principal">
   {menu.map((item) => (
     <a href={item.href} class:list={{ active: item.href === active }}>{item.label}</a>
   ))}
@@ -41,70 +57,153 @@ const menu = [
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    min-height: 200px;
+    gap: 24px;
+    min-height: 165px;
   }
 
   .contact {
-    padding-top: 60px;
-    font-size: 17px;
-    line-height: 1.35;
-    color: #6f6a64;
+    padding-top: 38px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #5a5550;
   }
 
   .contact p {
     margin: 0;
   }
 
-  .contact .phone {
-    font-size: 19px;
+  .contact a:hover {
+    color: #364D3E;
+  }
+
+  .contact .tagline {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.6px;
+    color: #364D3E;
+    margin-bottom: 4px;
+  }
+
+  .brand-search {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
   }
 
   .logo img {
     display: block;
-    width: 230px;
+    width: 310px;
+    max-width: 100%;
     height: auto;
-    margin-right: 40px;
+    margin-top: 16px;
+  }
+
+  .header-search {
+    display: flex;
+    align-items: center;
+    width: 320px;
+    max-width: 100%;
+    background: #faf8f5;
+    border: 1px solid #dfd8ce;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .header-search:focus-within {
+    border-color: #364D3E;
+    background: #ffffff;
+  }
+
+  .header-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: #333533;
+    outline: none;
+    min-width: 0;
+  }
+
+  .header-search input::placeholder {
+    color: #8a8278;
+  }
+
+  .header-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: #364D3E;
+    color: #ffffff;
+    padding: 9px 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .header-search button:hover {
+    background: #B86B4B;
   }
 
   .menu {
     display: flex;
-    justify-content: space-between;
-    margin-top: 24px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
+    margin-top: 22px;
+    border-top: 1px solid #ece7df;
+    border-bottom: 1px solid #ece7df;
   }
 
   .menu a {
-    padding: 8px 24px;
-    font-size: 18px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 400;
     line-height: 1.5;
-    color: #6f6a64;
-    letter-spacing: -0.2px;
-    transition: background 0.2s;
+    color: #5a5550;
+    letter-spacing: 0.6px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
   }
 
   .menu a:hover,
   .menu a.active {
     background: #efebe4;
+    color: #364D3E;
   }
 
   @media (max-width: 1000px) {
     .header {
       flex-direction: column-reverse;
-      gap: 20px;
+      gap: 16px;
       min-height: 0;
+    }
+
+    .brand-search {
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .logo img {
+      margin-top: 0;
+      width: 270px;
+    }
+
+    .header-search {
+      width: 100%;
     }
 
     .contact {
       padding-top: 0;
     }
 
-    .menu {
-      flex-wrap: wrap;
-      justify-content: flex-start;
-    }
-
     .menu a {
-      padding: 6px 12px;
-      font-size: 15px;
+      padding: 8px 11px;
+      font-size: 13px;
     }
   }
 </style>

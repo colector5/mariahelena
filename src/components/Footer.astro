@@ -1,0 +1,245 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer" itemscope itemtype="https://schema.org/Organization">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" itemprop="url">
+          <img src="/logo.svg" alt="Portal Arquitetura, Interiores, Reformas e Jardim" itemprop="logo" width="270" height="68" />
+        </a>
+        <p class="footer-desc">
+          Portal editorial independente dedicado a arquitetura, design de interiores, planejamento de reformas, análises técnicas de ferramentas para casa e jardinagem.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Categorias</h3>
+        <ul>
+          <li><a href="/decoracao-de-interiores">Decoração de Interiores</a></li>
+          <li><a href="/reforma">Reforma</a></li>
+          <li><a href="/jardim">Jardim</a></li>
+          <li><a href="/ferramentas-para-casa">Ferramentas para Casa</a></li>
+          <li><a href="/blog">Todos os Artigos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/sobre">Sobre Nós</a></li>
+          <li><a href="/contato">Contato</a></li>
+          <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
+          <li><a href="/sitemap.xml">Mapa do Site (Sitemap)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-nap">
+        <h3>Informações de Contato</h3>
+        <address class="nap-list">
+          <div class="nap-item">
+            <span class="nap-label">Portal / Publicação:</span>
+            <span itemprop="name">Arquitetura, Interiores, Reformas e Jardim</span>
+          </div>
+          <div class="nap-item">
+            <span class="nap-label">Atendimento:</span>
+            <span>Redação & Equipe Editorial</span>
+            <small class="nap-hours">(Segunda a sexta, das 9h às 18h)</small>
+          </div>
+          <div class="nap-item">
+            <span class="nap-label">E-mail:</span>
+            <a href="mailto:projetosmautex@gmail.com" itemprop="email">projetosmautex@gmail.com</a>
+          </div>
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {currentYear} Arquitetura, Interiores, Reformas e Jardim. Todos os direitos reservados.</p>
+      <div class="footer-legal">
+        <a href="/sobre">Sobre</a>
+        <span aria-hidden="true">•</span>
+        <a href="/politica-de-privacidade">Política de Privacidade e Transparência</a>
+        <span aria-hidden="true">•</span>
+        <a href="/contato">Contato</a>
+        <span aria-hidden="true">•</span>
+        <a href="/sitemap.xml">Sitemap</a>
+        <span aria-hidden="true">•</span>
+        <button type="button" class="cookie-trigger" data-open-cookies>Preferências de Cookies</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #f6f4f0;
+    border-top: 2px solid #e5dfd6;
+    color: #4f4a45;
+    margin-top: 40px;
+  }
+
+  .footer-inner {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 56px 20px 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr 0.8fr 1.15fr;
+    gap: 36px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #e2dcd3;
+  }
+
+  .footer-logo img {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 18px;
+  }
+
+  .footer-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #6a655f;
+  }
+
+  .footer-links h3,
+  .footer-nap h3 {
+    margin: 0 0 18px;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: #364D3E;
+  }
+
+  .footer-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .footer-links a {
+    font-size: 15px;
+    color: #5a5550;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: #B86B4B;
+  }
+
+  .nap-list {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #5a5550;
+  }
+
+  .nap-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .nap-label {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8a8278;
+  }
+
+  .nap-item a {
+    color: #333533;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nap-item a:hover {
+    color: #B86B4B;
+  }
+
+  .nap-hours {
+    display: block;
+    font-size: 13px;
+    color: #7a746c;
+    margin-top: 2px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 24px;
+    font-size: 13.5px;
+    color: #7a746c;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .footer-legal a:hover {
+    color: #364D3E;
+    text-decoration: underline;
+  }
+
+  .cookie-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: #7a746c;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .cookie-trigger:hover {
+    color: #364D3E;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1020px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

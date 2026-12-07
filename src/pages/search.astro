@@ -1,0 +1,373 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ExitIntentPopup } from '../components/ExitIntentPopup.tsx';
+import { articles } from '../data/articles';
+---
+
+<Layout
+  title="Resultados da Busca | Arquitetura, Interiores, Reformas e Jardim"
+  description="Pesquise artigos, guias práticos e análises técnicas sobre decoração de interiores, reformas, jardinagem e ferramentas para casa."
+  canonicalUrl="https://mariahelenatorres.com/search"
+  noindex={true}
+>
+  <div class="page">
+    <Header active="/blog" />
+
+    <section class="search-hero">
+      <span class="eyebrow">Pesquisa no Acervo</span>
+      <h1>
+        Resultados para: <span id="search-query" class="query-highlight">...</span>
+      </h1>
+      <p class="count-text">
+        Encontramos <strong id="results-count">0</strong> conteúdos correspondentes
+      </p>
+
+      <form action="/search" method="get" class="page-search-form" role="search">
+        <input
+          type="search"
+          id="page-search-input"
+          name="q"
+          placeholder="Digite outro termo (ex.: reforma, plantas, iluminação, ferramentas)..."
+          aria-label="Pesquisar artigos"
+        />
+        <button type="submit">Pesquisar</button>
+      </form>
+    </section>
+
+    <section class="results-section">
+      <div id="search-results" class="posts-grid"></div>
+
+      <div id="no-results" class="no-results" hidden>
+        <h2>Nenhum artigo encontrado para essa busca.</h2>
+        <p>
+          Tente pesquisar por termos como <strong>reforma</strong>, <strong>iluminação</strong>, <strong>jardim vertical</strong>, <strong>gramado</strong> ou <strong>ferramentas</strong>.
+        </p>
+        <div class="no-results-links">
+          <a href="/blog" class="btn-primary">Explorar Todos os Artigos</a>
+          <a href="/" class="btn-secondary">Voltar para a Home</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<script define:vars={{ articles }}>
+  function normalize(str) {
+    return (str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const rawQuery = (params.get('q') || '').trim();
+  const normalizedQuery = normalize(rawQuery);
+
+  const queryDisplay = document.getElementById('search-query');
+  const resultsCount = document.getElementById('results-count');
+  const resultsContainer = document.getElementById('search-results');
+  const noResults = document.getElementById('no-results');
+  const searchInput = document.getElementById('page-search-input');
+
+  if (queryDisplay) queryDisplay.textContent = rawQuery || 'todos os artigos';
+  if (searchInput && rawQuery) searchInput.value = rawQuery;
+
+  const searchWords = normalizedQuery.split(/\s+/).filter((w) => w.length > 0);
+  const filtered =
+    searchWords.length === 0
+      ? articles
+      : articles.filter((article) => {
+          const textToSearch = normalize(
+            `${article.title} ${article.excerpt} ${article.category}`
+          );
+          return searchWords.every((word) => textToSearch.includes(word));
+        });
+
+  if (resultsCount) resultsCount.textContent = String(filtered.length);
+
+  if (filtered.length > 0 && resultsContainer) {
+    resultsContainer.innerHTML = filtered
+      .map(
+        (item) => `
+        <article class="sr-card">
+          <a href="${item.url}" class="sr-card-img" aria-label="${item.title}">
+            <img src="${item.image}" alt="${item.title}" width="800" height="533" loading="lazy" />
+          </a>
+          <div class="sr-card-body">
+            <a href="/${item.categorySlug}" class="sr-categoria">${item.category}</a>
+            <h2><a href="${item.url}">${item.title}</a></h2>
+            <p class="sr-resumo">${item.excerpt}</p>
+            <div class="sr-card-footer">
+              <span class="sr-data">${item.date}</span>
+              <a href="${item.url}" class="sr-read-more">Ler artigo →</a>
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join('');
+  } else {
+    if (resultsContainer) resultsContainer.style.display = 'none';
+    if (noResults) noResults.hidden = false;
+  }
+</script>
+
+<style>
+  .page {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 80px;
+  }
+
+  .search-hero {
+    margin: 28px 0 38px;
+    padding: 32px 34px;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 3px solid #364D3E;
+    border-radius: 4px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 4px 11px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  .search-hero h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .query-highlight {
+    color: #364D3E;
+    font-weight: 500;
+  }
+
+  .count-text {
+    margin: 0 0 22px;
+    font-size: 15.5px;
+    color: #6a655f;
+  }
+
+  .count-text strong {
+    color: #333533;
+    font-weight: 500;
+  }
+
+  .page-search-form {
+    display: flex;
+    gap: 10px;
+    max-width: 620px;
+  }
+
+  .page-search-form input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid #d5cec3;
+    border-radius: 3px;
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    color: #333533;
+    outline: none;
+  }
+
+  .page-search-form input:focus {
+    border-color: #364D3E;
+  }
+
+  .page-search-form button {
+    padding: 11px 24px;
+    background: #364D3E;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .page-search-form button:hover {
+    background: #B86B4B;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  :global(.sr-card) {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e8e4de;
+    background: #ffffff;
+    border-radius: 4px;
+    transition: box-shadow 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+
+  :global(.sr-card:hover) {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+  }
+
+  :global(.sr-card-img) {
+    aspect-ratio: 16 / 10;
+    background: #f3f0eb;
+    display: block;
+    overflow: hidden;
+  }
+
+  :global(.sr-card-img img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :global(.sr-card-body) {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  :global(.sr-categoria) {
+    align-self: flex-start;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  :global(.sr-card h2) {
+    margin: 0 0 10px;
+    font-size: 18.5px;
+    font-weight: 400;
+    color: #333533;
+    line-height: 1.35;
+  }
+
+  :global(.sr-card h2 a:hover) {
+    color: #364D3E;
+  }
+
+  :global(.sr-resumo) {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: #6f6a64;
+    flex: 1;
+  }
+
+  :global(.sr-card-footer) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #f1ede6;
+  }
+
+  :global(.sr-data) {
+    font-size: 12.5px;
+    color: #9c958b;
+  }
+
+  :global(.sr-read-more) {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #364D3E;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 60px 24px;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-radius: 4px;
+  }
+
+  .no-results h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .no-results p {
+    margin: 0 auto 24px;
+    font-size: 16px;
+    color: #5f5a54;
+    max-width: 560px;
+  }
+
+  .no-results-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    border-radius: 3px;
+  }
+
+  .btn-primary {
+    background: #364D3E;
+    color: #ffffff;
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: #333533;
+    border: 1px solid #c9c2b8;
+  }
+
+  @media (max-width: 1000px) {
+    .page {
+      padding: 30px 16px 60px;
+    }
+
+    .posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .page-search-form {
+      flex-direction: column;
+    }
+  }
+</style>

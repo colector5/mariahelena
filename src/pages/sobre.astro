@@ -1,60 +1,159 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Social from '../components/Social.astro';
+
+const frentes = [
+  {
+    titulo: 'Arquitetura & Design de Interiores',
+    texto: 'Referências de layout, iluminação, circulação, mobiliário e escolhas estéticas aplicáveis a imóveis reais.',
+  },
+  {
+    titulo: 'Reformas e Planejamento',
+    texto: 'Roteiros, checklists e guias informativos para organizar etapas de obra, comparar materiais e evitar erros comuns.',
+  },
+  {
+    titulo: 'Jardim, Gramados e Pastagens',
+    texto: 'Orientações práticas sobre espécies para interiores e varandas, manutenção de gramados, manejo de áreas verdes, pastagens e limpeza de terrenos.',
+  },
+  {
+    titulo: 'Ferramentas para Casa e Área Externa',
+    texto: 'Avaliações objetivas, fichas técnicas e guias de uso seguro de ferramentas manuais, elétricas, a bateria e equipamentos motorizados de corte e poda.',
+  },
+];
 ---
 
-<Layout title="Sobre Nós | Arquitetura & Interiores">
+<Layout
+  title="Sobre Nós | Arquitetura, Interiores, Reformas e Jardim"
+  description="Conheça a equipe editorial do portal Arquitetura, Interiores, Reformas e Jardim: Carolina Mendes (Arquitetura e Interiores) e José Ailton da Silva (Jardim, Gramados e Campo)."
+  canonicalUrl="https://mariahelenatorres.com/sobre"
+>
   <div class="page">
     <Header active="/sobre" />
 
-    <section class="sobre">
-      <h1>Sobre Nós</h1>
+    <section class="sobre-hero">
+      <span class="eyebrow">Sobre o Portal</span>
+      <h1>Guia prático de arquitetura, interiores, reformas, ferramentas e jardim.</h1>
+      <p class="lead">
+        O portal <strong>Arquitetura, Interiores, Reformas e Jardim</strong> nasceu para reunir informação técnica acessível, guias de reforma, soluções de decoração, cuidados com jardins e terrenos e avaliações independentes de ferramentas para quem planeja renovar ou manter cada ambiente da casa.
+      </p>
+    </section>
 
-      <div class="content">
-        <div class="foto">
-          <img src="/images/autora.jpg" alt="Carolina Mendes - Arquiteta e Designer de Interiores" />
+    <section class="bloco-funciona">
+      <h2>Como o Portal Funciona</h2>
+      <p class="funciona-intro">
+        Quem reforma, decora ou cuida de um imóvel — seja um apartamento urbano ou uma casa com quintal, gramado ou chácara — esbarra sempre nas mesmas dúvidas: como organizar etapas de obra sem desperdício, quais plantas prosperam em cada condição de luz e qual ferramenta realmente entrega durabilidade e segurança no uso prático.
+      </p>
+      <p class="funciona-intro">
+        Nosso foco é transformar experiência prática em conteúdo claro e direto ao ponto, estruturado em quatro frentes editoriais:
+      </p>
+
+      <div class="pilares-grid">
+        {frentes.map((item) => (
+          <article class="pilar-card">
+            <h3>{item.titulo}</h3>
+            <p>{item.texto}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="bloco-equipe">
+      <div class="equipe-header">
+        <h2>Nossa Equipe Editorial e Especialistas</h2>
+        <p>
+          O conteúdo publicado no portal é escrito e revisado por especialistas com vivência comprovada em suas respectivas áreas — da prancheta de arquitetura e design de interiores ao manejo diário de jardins, gramados, pastagens e equipamentos de campo.
+        </p>
+      </div>
+
+      <div class="equipe-lista">
+        <div id="carolina-mendes" class="colaboradora-box" itemscope itemtype="https://schema.org/Person">
+          <div class="foto">
+            <img src="/images/autora.webp" alt="Carolina Mendes — Arquiteta e Redatora Especialista" itemprop="image" width="280" height="373" loading="lazy" />
+          </div>
+
+          <div class="autora-texto">
+            <span class="eyebrow">Arquitetura, Interiores & Reforma</span>
+            <h3 itemprop="name"><a href="/author/carolina-mendes" itemprop="url">Carolina Mendes</a></h3>
+            <p class="cargo" itemprop="jobTitle">Arquiteta, Designer de Interiores e Redatora Especialista</p>
+
+            <p>
+              Arquiteta e designer de interiores, Carolina Mendes assina e revisa as pautas de arquitetura residencial, layout de interiores, luminotécnica, escolha de revestimentos, marcenaria e planejamento de reformas do portal.
+            </p>
+
+            <div class="formacao">
+              <p>
+                <strong>Formação:</strong> Graduação em Arquitetura e Urbanismo e Especialização em Design de Interiores.
+              </p>
+              <p>
+                <strong>Experiência:</strong> Mais de 20 anos de atuação prática com projetos residenciais, comerciais, design de mobiliário e participação em mostras de decoração no Rio de Janeiro (incluindo Mostra Morar + por Menos e Rio + Design).
+              </p>
+            </div>
+
+            <a href="/author/carolina-mendes" class="perfil-link">Ver perfil completo e artigos de Carolina Mendes →</a>
+          </div>
         </div>
 
-        <div class="texto">
-          <h2>Carolina Mendes</h2>
-          <p class="cargo">Arquiteta e Designer de Interiores</p>
+        <div id="jose-ailton" class="colaboradora-box" itemscope itemtype="https://schema.org/Person">
+          <div class="foto">
+            <img src="/images/autores/jose-ailton.webp" alt="José Ailton da Silva — Especialista em Jardinagem, Gramados, Pastagens e Áreas Externas" itemprop="image" width="280" height="373" loading="lazy" />
+          </div>
 
-          <p>
-            Com mais de 20 anos de experiência em arquitetura e design de interiores,
-            o escritório Arquitetura & Interiores se dedica a criar espaços que unem
-            funcionalidade, beleza e personalidade.
-          </p>
+          <div class="autora-texto">
+            <span class="eyebrow eyebrow-terracotta">Jardim, Gramados, Pastagens & Ferramentas</span>
+            <h3 itemprop="name"><a href="/author/jose-ailton" itemprop="url">José Ailton da Silva</a></h3>
+            <p class="cargo" itemprop="jobTitle">Redator Especialista em Jardinagem, Manejo de Pastagens e Equipamentos de Área Externa</p>
 
-          <p>
-            Atuando no Rio de Janeiro, nossos projetos abrangem residências,
-            espaços comerciais, design de mobiliário autoral e participação em
-            prestigiadas mostras de decoração como a Mostra Morar + por Menos
-            e a Rio + Design.
-          </p>
+            <p>
+              Com mais de 10 anos de experiência prática diária no cuidado com jardins residenciais, manutenção de gramados, manejo de pastagens e conservação de áreas verdes urbanas e rurais, José Ailton da Silva é o redator principal das editorias de Jardim e Ferramentas de Área Externa.
+            </p>
 
-          <p>
-            Acreditamos que cada projeto é único e merece atenção especial aos
-            detalhes, às necessidades do cliente e ao contexto em que se insere.
-            Nosso trabalho busca transformar ambientes em experiências que
-            refletem a identidade de quem os habita.
-          </p>
+            <div class="formacao">
+              <p>
+                <strong>Especialidade Prática:</strong> Cultivo e manutenção de áreas verdes, corte técnico de gramados e vegetação densa, limpeza e recuperação de terrenos, poda ornamental e manejo preventivo em diferentes condições de solo e clima.
+              </p>
+              <p>
+                <strong>Domínio de Equipamentos:</strong> Ampla vivência em campo operando e avaliando ferramentas manuais de jardinagem, aparadores, cortadores e roçadeiras (elétricas, a bateria e a combustão de 2 e 4 tempos), com foco em ergonomia, segurança operacional, durabilidade mecânica e eficiência real de corte.
+              </p>
+            </div>
 
-          <div class="formacao">
-            <h3>Formação e Atuação</h3>
-            <ul>
-              <li>Graduação em Arquitetura e Urbanismo</li>
-              <li>Especialização em Design de Interiores</li>
-              <li>Projetos residenciais e comerciais no Rio de Janeiro</li>
-              <li>Design de mobiliário autoral</li>
-              <li>Participação em mostras e concursos de design</li>
-            </ul>
+            <a href="/author/jose-ailton" class="perfil-link">Ver perfil completo e artigos de José Ailton da Silva →</a>
           </div>
         </div>
       </div>
     </section>
 
-    <Social />
+    <section class="bloco-transparencia">
+      <h2>Transparência Editorial e Sustentabilidade do Portal</h2>
+      <p>
+        O <strong>Arquitetura, Interiores, Reformas e Jardim</strong> é um veículo editorial independente — não executamos obras nem prestamos serviços diretos de engenharia, arquitetura ou jardinagem em domicílio.
+      </p>
+      <p>Mantemos a operação técnica e o acesso gratuito a todos os nossos guias por meio de:</p>
+      <ul>
+        <li>
+          <strong>Publicidade Contextual (Google AdSense):</strong> Exibição de anúncios identificados e gerenciados automaticamente conforme políticas de qualidade e privacidade.
+        </li>
+        <li>
+          <strong>Programas de Afiliados:</strong> Em análises específicas de ferramentas e produtos para casa e jardim, podemos indicar links de lojas oficiais parceiras (como Amazon e Mercado Livre), recebendo eventual comissão sem nenhum acréscimo de valor para o leitor.
+        </li>
+        <li>
+          <strong>Materiais Informativos:</strong> Checklists e guias digitais desenvolvidos pela nossa redação.
+        </li>
+      </ul>
+      <p class="nota-politica">
+        Todas as recomendações seguem critérios técnicos independentes. Saiba mais em nossa <a href="/politica-de-privacidade">Política de Privacidade e Transparência</a>.
+      </p>
+    </section>
+
+    <section class="cta-final">
+      <h2>Explore Nossos Conteúdos</h2>
+      <p>
+        Acesse nossos guias completos de decoração, reforma, jardinagem e ferramentas ou envie sua sugestão de pauta para nossa redação.
+      </p>
+      <div class="cta-buttons">
+        <a href="/blog" class="btn-cta primary">Explorar Guias e Artigos</a>
+        <a href="/contato" class="btn-cta secondary">Falar com a Redação</a>
+      </div>
+    </section>
   </div>
 </Layout>
 
@@ -62,31 +161,153 @@ import Social from '../components/Social.astro';
   .page {
     max-width: 1272px;
     margin: 0 auto;
-    padding-top: 90px;
-    padding-bottom: 80px;
+    padding: 90px 20px 60px;
   }
 
-  .sobre h1 {
-    margin: 24px 0 32px;
-    font-size: 32px;
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow-terracotta {
+    color: #8c4a30;
+    background: #fdf6f3;
+    border: 1px solid #ead4c9;
+  }
+
+  .sobre-hero {
+    margin: 36px 0 56px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid #e6e0d6;
+  }
+
+  .sobre-hero h1 {
+    margin: 0 0 20px;
+    font-size: 36px;
     font-weight: 400;
-    color: #4f4a45;
-    letter-spacing: 2px;
+    line-height: 1.28;
+    color: #333533;
+    max-width: 920px;
   }
 
-  .content {
+  .lead {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.75;
+    color: #5a5550;
+    max-width: 920px;
+  }
+
+  .lead strong {
+    font-weight: 500;
+    color: #333533;
+  }
+
+  h2 {
+    margin: 0 0 18px;
+    font-size: 26px;
+    font-weight: 400;
+    color: #333533;
+    letter-spacing: 0.5px;
+  }
+
+  .bloco-funciona {
+    margin-bottom: 64px;
+  }
+
+  .funciona-intro {
+    margin: 0 0 14px;
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: #5f5a54;
+    max-width: 900px;
+  }
+
+  .pilares-grid {
     display: grid;
-    grid-template-columns: minmax(280px, 350px) 1fr;
-    gap: 48px;
-    margin-bottom: 50px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .pilar-card {
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 3px solid #364D3E;
+    padding: 26px 24px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .pilar-card:nth-child(even) {
+    border-top-color: #B86B4B;
+  }
+
+  .pilar-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .pilar-card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #333533;
+    line-height: 1.35;
+  }
+
+  .pilar-card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #66615b;
+  }
+
+  .bloco-equipe {
+    margin-bottom: 60px;
+  }
+
+  .equipe-header {
+    margin-bottom: 28px;
+    max-width: 880px;
+  }
+
+  .equipe-header p {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: #5f5a54;
+  }
+
+  .equipe-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .colaboradora-box {
+    display: grid;
+    grid-template-columns: minmax(220px, 270px) 1fr;
+    gap: 40px;
     align-items: start;
+    padding: 36px;
+    background: #f7f5f1;
+    border: 1px solid #e7e1d8;
+    border-radius: 4px;
   }
 
   .foto {
     aspect-ratio: 3 / 4;
     overflow: hidden;
-    background: #f3f0eb;
-    max-width: 100%;
+    background: #eae5dc;
+    border-radius: 4px;
   }
 
   .foto img {
@@ -96,75 +317,197 @@ import Social from '../components/Social.astro';
     display: block;
   }
 
-  .texto h2 {
+  .autora-texto h3 {
     margin: 0 0 4px;
     font-size: 24px;
     font-weight: 400;
-    color: #4f4a45;
+    color: #333533;
+  }
+
+  .autora-texto h3 a:hover {
+    color: #364D3E;
   }
 
   .cargo {
-    margin: 0 0 24px;
+    margin: 0 0 18px;
     font-size: 15px;
-    color: #9a8f82;
-    letter-spacing: 0.5px;
+    font-weight: 400;
+    color: #B86B4B;
+    letter-spacing: 0.4px;
   }
 
-  .texto p {
+  .autora-texto p {
     font-size: 16px;
-    line-height: 1.7;
-    color: #6f6a64;
-    margin: 0 0 16px;
+    line-height: 1.75;
+    color: #5f5a54;
+    margin: 0 0 14px;
   }
 
   .formacao {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid #e8e4de;
+    margin-top: 20px;
+    margin-bottom: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #dfd9cf;
   }
 
-  .formacao h3 {
-    margin: 0 0 12px;
-    font-size: 18px;
-    font-weight: 400;
-    color: #4f4a45;
-    letter-spacing: 1px;
-  }
-
-  .formacao ul {
-    margin: 0;
-    padding-left: 20px;
-    list-style: none;
-  }
-
-  .formacao li {
-    position: relative;
-    padding-left: 16px;
+  .formacao p {
     font-size: 15px;
-    line-height: 1.8;
-    color: #6f6a64;
+    margin-bottom: 10px;
   }
 
-  .formacao li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: #c5bfb7;
+  .formacao p:last-child {
+    margin-bottom: 0;
+  }
+
+  .formacao strong {
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .perfil-link {
+    display: inline-block;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #364D3E;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .perfil-link:hover {
+    color: #B86B4B;
+  }
+
+  .bloco-transparencia {
+    margin-bottom: 56px;
+    padding: 34px 38px;
+    background: #fff;
+    border: 1px solid #e6e0d6;
+    border-left: 4px solid #364D3E;
+  }
+
+  .bloco-transparencia p {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #5f5a54;
+  }
+
+  .bloco-transparencia strong {
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .bloco-transparencia ul {
+    list-style: disc;
+    margin: 12px 0 18px;
+    padding-left: 20px;
+  }
+
+  .bloco-transparencia li {
+    margin-bottom: 10px;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: #5f5a54;
+  }
+
+  .nota-politica {
+    margin-bottom: 0 !important;
+  }
+
+  .bloco-transparencia a {
+    color: #364D3E;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bloco-transparencia a:hover {
+    color: #B86B4B;
+  }
+
+  .cta-final {
+    text-align: center;
+    padding: 46px 28px;
+    background: #f6f4f0;
+    border: 1px solid #e5dfd6;
+  }
+
+  .cta-final h2 {
+    margin-bottom: 10px;
+  }
+
+  .cta-final p {
+    margin: 0 auto 26px;
+    max-width: 620px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #66615b;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.6px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .btn-cta.primary {
+    background: #364D3E;
+    color: #fff;
+    border: 1px solid #364D3E;
+  }
+
+  .btn-cta.primary:hover {
+    background: #293c30;
+  }
+
+  .btn-cta.secondary {
+    background: #fff;
+    color: #333533;
+    border: 1px solid #c9c2b8;
+  }
+
+  .btn-cta.secondary:hover {
+    border-color: #B86B4B;
+    color: #B86B4B;
   }
 
   @media (max-width: 1000px) {
     .page {
-      padding: 30px 16px 60px;
+      padding: 30px 16px 48px;
     }
 
-    .content {
+    .sobre-hero h1 {
+      font-size: 28px;
+    }
+
+    .colaboradora-box {
       grid-template-columns: 1fr;
-      gap: 36px;
+      padding: 28px 22px;
     }
 
     .foto {
-      max-width: 400px;
+      max-width: 280px;
       margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pilares-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bloco-transparencia {
+      padding: 26px 20px;
     }
   }
 </style>

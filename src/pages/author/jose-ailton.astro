@@ -1,0 +1,368 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import { ExitIntentPopup } from '../../components/ExitIntentPopup.tsx';
+import { articles } from '../../data/articles';
+
+const authorPosts = articles.filter((a) => a.author === 'jose-ailton');
+---
+
+<Layout
+  title="José Ailton da Silva — Especialista em Jardinagem, Gramados e Áreas Externas | Arquitetura, Interiores, Reformas e Jardim"
+  description="Conheça José Ailton da Silva, especialista com mais de 10 anos de experiência prática em jardinagem, manejo de gramados, pastagens, terrenos e ferramentas de área externa."
+  canonicalUrl="https://mariahelenatorres.com/author/jose-ailton"
+  ogImage="/images/autores/jose-ailton.webp"
+>
+  <div class="page" itemscope itemtype="https://schema.org/ProfilePage">
+    <Header active="/sobre" />
+
+    <section class="author-hero" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person">
+      <div class="avatar-wrap">
+        <img
+          src="/images/autores/jose-ailton.webp"
+          alt="José Ailton da Silva — Redator Especialista em Jardinagem, Gramados e Áreas Externas"
+          width="280"
+          height="280"
+          itemprop="image"
+        />
+      </div>
+
+      <div class="hero-info">
+        <span class="eyebrow">Jardim, Gramados, Pastagens & Ferramentas</span>
+        <h1 itemprop="name">José Ailton da Silva</h1>
+        <p class="role" itemprop="jobTitle">
+          Redator Especialista em Jardinagem, Manejo de Pastagens e Equipamentos de Área Externa
+        </p>
+        <p class="quote">
+          “Cuidar bem de um jardim, gramado ou propriedade rural exige entender o ritmo da vegetação e trabalhar com a ferramenta certa para cada terreno.”
+        </p>
+      </div>
+    </section>
+
+    <section class="bio-section">
+      <h2>Trajetória e Vivência Prática em Campo</h2>
+      <p>
+        Sou o <strong>José Ailton da Silva</strong>, profissional de campo e redator técnico com mais de <strong>10 anos de experiência prática diária</strong> em jardinagem residencial, conservação de gramados ornamentais, manejo de pastagens, controle de vegetação densa e limpeza de terrenos urbanos e rurais.
+      </p>
+      <p>
+        Ao longo da última década atuando diretamente sob sol, chuva e diferentes condições de solo e relevo, acompanhei na prática como o manejo correto — altura adequada de corte, drenagem bem executada, horários certos de irrigação, adubação equilibrada e poda limpa — define a longevidade e a beleza de vasos, canteiros, quintais e áreas extensas de pasto.
+      </p>
+      <p>
+        Paralelamente ao cuidado botânico e paisagístico, operei e testei dezenas de ferramentas manuais de poda e cultivo, além de aparadores, cortadores e roçadeiras elétricas, a bateria e a combustão (motores 2 tempos e 4 tempos). No portal <strong>Arquitetura, Interiores, Reformas e Jardim</strong>, minha missão é traduzir toda essa vivência real de operação — ergonomia, autonomia, segurança, vibração e eficiência de corte com fio de nylon ou lâmina — em orientações claras para que você cuide do seu espaço verde sem desperdício de tempo ou dinheiro.
+      </p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Jardins, Vasos & Gramados</h3>
+          <p>Escolha de espécies por insolação, drenagem técnica, poda preventiva, adubação sazonal e revitalização de áreas externas residenciais.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Manejo de Pastagens & Terrenos</h3>
+          <p>Técnicas seguras de controle de capim alto, limpeza de chácaras e taludes, proteção de árvores e conservação da cobertura vegetal do solo.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Ferramentas & Máquinas de Corte</h3>
+          <p>Avaliação prática de tesouras de poda, utensílios de solo, aparadores, cortadores e roçadeiras com foco em ergonomia e durabilidade real.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="articles-section">
+      <div class="section-head">
+        <h2>Guias e Artigos Publicados por José Ailton ({authorPosts.length})</h2>
+        <a href="/jardim">Ver editoria de Jardim →</a>
+      </div>
+
+      <div class="posts-grid">
+        {authorPosts.map((post) => (
+          <article class="card">
+            <a href={post.url} class="card-img" aria-label={post.title}>
+              <img src={post.image} alt={post.title} width="800" height="533" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <a href={`/${post.categorySlug}`} class="categoria">{post.category}</a>
+              <h3><a href={post.url}>{post.title}</a></h3>
+              <p class="resumo">{post.excerpt}</p>
+              <div class="card-footer">
+                <time datetime={post.isoDate} class="data">{post.date}</time>
+                <a href={post.url} class="read-more">Ler guia →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 80px;
+  }
+
+  .author-hero {
+    margin: 32px 0 48px;
+    padding: 40px;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 4px solid #364D3E;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 38px;
+    align-items: center;
+  }
+
+  .avatar-wrap {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #e7e1d8;
+    background: #eae5dc;
+  }
+
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+
+  .hero-info h1 {
+    margin: 0 0 6px;
+    font-size: 36px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .role {
+    margin: 0 0 16px;
+    font-size: 16.5px;
+    font-weight: 400;
+    color: #B86B4B;
+  }
+
+  .quote {
+    margin: 0;
+    font-size: 16.5px;
+    font-style: italic;
+    line-height: 1.65;
+    color: #5a5550;
+    border-left: 3px solid #B86B4B;
+    padding-left: 16px;
+  }
+
+  .bio-section {
+    max-width: 920px;
+    margin-bottom: 64px;
+  }
+
+  .bio-section h2,
+  .section-head h2 {
+    margin: 0 0 18px;
+    font-size: 26px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .bio-section p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    line-height: 1.78;
+    color: #4f4a45;
+  }
+
+  .bio-section strong {
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .skill-card {
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 3px solid #364D3E;
+    padding: 22px 20px;
+    border-radius: 4px;
+  }
+
+  .skill-card:nth-child(2) {
+    border-top-color: #B86B4B;
+  }
+
+  .skill-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .skill-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #66615b;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #e7e1d8;
+  }
+
+  .section-head h2 {
+    margin: 0;
+  }
+
+  .section-head a {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #364D3E;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e8e4de;
+    background: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .card-img {
+    aspect-ratio: 16 / 10;
+    background: #f3f0eb;
+    display: block;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .categoria {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #333533;
+    line-height: 1.35;
+  }
+
+  .resumo {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: #6f6a64;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #f1ede6;
+  }
+
+  .data {
+    font-size: 12.5px;
+    color: #9c958b;
+  }
+
+  .read-more {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #364D3E;
+  }
+
+  @media (max-width: 1000px) {
+    .page {
+      padding: 30px 16px 60px;
+    }
+
+    .author-hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 28px 22px;
+    }
+
+    .avatar-wrap {
+      margin: 0 auto;
+      width: 180px;
+      height: 180px;
+    }
+
+    .quote {
+      text-align: left;
+    }
+
+    .skills-grid,
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

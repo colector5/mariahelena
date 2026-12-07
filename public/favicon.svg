@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 88" role="img" aria-label="AIRJ">
+  <rect width="84" height="88" rx="10" fill="#FAF8F5" />
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M10 74 V10 H74 V35" stroke="#333533" stroke-width="2.6" />
+    <path d="M74 53 V74 H32" stroke="#333533" stroke-width="2.6" />
+    <path d="M10 39 H30 V22" stroke="#333533" stroke-width="1.8" />
+    <line x1="10" y1="80" x2="52" y2="80" stroke="#B86B4B" stroke-width="3" />
+    <line x1="57" y1="80" x2="74" y2="80" stroke="#364D3E" stroke-width="3" />
+    <circle cx="74" cy="44" r="2.8" fill="#B86B4B" stroke="none" />
+  </g>
+  <path
+    d="M24 67 C24 43, 41 24, 64 20 C62 43, 47 61, 24 67 Z"
+    fill="#364D3E"
+    fill-opacity="0.16"
+    stroke="#364D3E"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M21 70 C33 54, 45 39, 60 24"
+    fill="none"
+    stroke="#364D3E"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+</svg>

@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import { PlantasIdeaisParaApartamento } from '../../components/jardim/PlantasIdeaisParaApartamento.tsx';
+import { ExitIntentPopup } from '../../components/ExitIntentPopup.tsx';
+---
+
+<Layout
+  title="Plantas Ideais para Apartamento: Guia por Tipo de Luz e Cuidados | Arquitetura, Interiores, Reformas e Jardim"
+  description="Descubra quais plantas se adaptam melhor a apartamentos com sombra, meia-sombra ou sol direto, além de como acertar na drenagem e na rega."
+  canonicalUrl="https://mariahelenatorres.com/blog/plantas-ideais-para-apartamento"
+  ogImage="/images/blog/jardim_plantas_apartamento_capa.webp"
+>
+  <div class="page">
+    <Header active="/jardim" />
+    <PlantasIdeaisParaApartamento client:idle />
+  </div>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 80px;
+  }
+
+  @media (max-width: 1000px) {
+    .page {
+      padding: 30px 16px 60px;
+    }
+  }
+</style>

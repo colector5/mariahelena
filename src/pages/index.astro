@@ -1,63 +1,571 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Social from '../components/Social.astro';
+import { ExitIntentPopup } from '../components/ExitIntentPopup.tsx';
+import { articles, categoryList, getArticlesByCategory } from '../data/articles';
 
-// Foto CC0 (domínio público) via rawpixel. Para trocar, substitua public/images/home.jpg.
-const heroImage: string | null = '/images/home.jpg';
-const heroCaption = 'APARTAMENTO DO GRAJAÚ';
+const heroImage = '/images/home.webp';
+const heroCaption = 'ARQUITETURA, INTERIORES, REFORMAS E JARDIM';
+const featuredArticles = articles.slice(0, 6);
 ---
 
-<Layout>
+<Layout
+  title="Arquitetura, Interiores, Reformas e Jardim | Guias Práticos, Decoração e Casa"
+  description="Portal editorial dedicado a design de interiores, planejamento de reformas, paisagismo, jardinagem e ferramentas práticas para cuidar da casa."
+  canonicalUrl="https://mariahelenatorres.com/"
+  ogImage={heroImage}
+>
   <div class="page">
     <Header active="/" />
 
     <section class="hero">
-      {heroImage && <img src={heroImage} alt={heroCaption} />}
-      <span class="caption">{heroCaption}</span>
+      <img
+        src={heroImage}
+        alt="Sala de estar residencial integrada com iluminação natural e marcenaria contemporânea"
+        width="1272"
+        height="910"
+        fetchpriority="high"
+      />
+      <div class="hero-overlay">
+        <span class="hero-eyebrow">{heroCaption}</span>
+        <h1>Ideias, guias técnicos e soluções reais para planejar, decorar e cuidar da sua casa.</h1>
+        <p>
+          Explore nossos conteúdos sobre decoração de interiores, etapas de reforma, cultivo de plantas e ferramentas essenciais para o dia a dia residencial.
+        </p>
+        <div class="hero-actions">
+          <a href="#principais-artigos" class="btn-primary">Ver Principais Artigos</a>
+          <a href="/blog" class="btn-secondary">Explorar Todo o Blog</a>
+        </div>
+      </div>
     </section>
 
-    <Social />
+    <section class="categories-section" aria-labelledby="categorias-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Pilares Editoriais</span>
+          <h2 id="categorias-heading">Explore por Categoria</h2>
+        </div>
+        <p class="section-sub">Conteúdos organizados pelos quatro grandes temas da vida em casa.</p>
+      </div>
+
+      <div class="categories-grid">
+        {categoryList.map((cat, idx) => {
+          const count = getArticlesByCategory(cat.slug).length;
+          return (
+            <a href={cat.url} class:list={['cat-card', { 'terracotta-top': idx % 2 === 1 }]}>
+              <span class="cat-eyebrow">{cat.eyebrow}</span>
+              <h3>{cat.name}</h3>
+              <p>{cat.description}</p>
+              <span class="cat-meta">{count} {count === 1 ? 'guia publicado' : 'guias publicados'} →</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section id="principais-artigos" class="featured-section" aria-labelledby="destaques-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Leituras em Destaque</span>
+          <h2 id="destaques-heading">Principais Artigos</h2>
+        </div>
+        <a href="/blog" class="view-all">Ver todos os {articles.length} artigos →</a>
+      </div>
+
+      <div class="posts-grid">
+        {featuredArticles.map((post) => (
+          <article class="card">
+            <a href={post.url} class="card-img" aria-label={post.title}>
+              <img src={post.image} alt={post.title} width="800" height="533" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <a href={`/${post.categorySlug}`} class="categoria">{post.category}</a>
+              <h3><a href={post.url}>{post.title}</a></h3>
+              <p class="resumo">{post.excerpt}</p>
+              <div class="card-footer">
+                <time datetime={post.isoDate} class="data">{post.date}</time>
+                <a href={post.url} class="read-more">Ler artigo →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="editorial-method">
+      <div class="method-inner">
+        <div class="method-copy">
+          <span class="eyebrow">Curadoria & Transparência</span>
+          <h2>Informação prática para decisões conscientes em cada ambiente</h2>
+          <p>
+            Nosso objetivo é traduzir critérios técnicos de arquitetura, iluminação, marcenaria, bricolagem e paisagismo em guias claros, aplicáveis tanto a apartamentos compactos quanto a casas com quintal e jardim.
+          </p>
+          <a href="/sobre" class="method-link">Conheça nossa equipe editorial e critérios →</a>
+        </div>
+
+        <div class="method-points">
+          <div class="point">
+            <strong>Projetos & Interiores Reais</strong>
+            <span>Proporção, circulação, conforto térmico e escolhas de materiais duráveis.</span>
+          </div>
+          <div class="point">
+            <strong>Reformas Sem Improviso</strong>
+            <span>Orçamento com margem de segurança, normas de condomínio e ordem correta de obra.</span>
+          </div>
+          <div class="point">
+            <strong>Jardim & Ferramentas</strong>
+            <span>Espécies certas para cada luz, manutenção de áreas externas e equipamentos adequados.</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
+  <ExitIntentPopup client:idle />
 </Layout>
 
 <style>
   .page {
     max-width: 1272px;
     margin: 0 auto;
-    padding-top: 90px;
-    padding-bottom: 80px;
+    padding: 90px 20px 70px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 4px 11px;
+    border-radius: 3px;
+    margin-bottom: 10px;
   }
 
   .hero {
     position: relative;
-    aspect-ratio: 1272 / 910;
-    background: #c8c8c8;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+    margin-top: 26px;
+    min-height: 540px;
+    max-height: 680px;
+    background: #333533;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
     overflow: hidden;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-end;
   }
 
   .hero img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
 
-  .caption {
-    position: absolute;
-    left: 24px;
-    bottom: 20px;
-    padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.8);
+  .hero-overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 48px 44px 42px;
+    background: linear-gradient(to top, rgba(33, 35, 33, 0.9) 0%, rgba(33, 35, 33, 0.62) 60%, rgba(33, 35, 33, 0.15) 100%);
+    color: #ffffff;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #e6a98e;
+    margin-bottom: 10px;
+  }
+
+  .hero-overlay h1 {
+    margin: 0 0 14px;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.25;
+    max-width: 780px;
+    color: #ffffff;
+  }
+
+  .hero-overlay p {
+    margin: 0 0 24px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #ece8e1;
+    max-width: 680px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-block;
+    padding: 12px 26px;
     font-size: 14px;
-    letter-spacing: 1px;
-    color: #5a5550;
+    font-weight: 400;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .btn-primary {
+    background: #364D3E;
+    color: #ffffff;
+    border: 1px solid #4d6b57;
+  }
+
+  .btn-primary:hover {
+    background: #293c30;
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.92);
+    color: #333533;
+    border: 1px solid #ffffff;
+  }
+
+  .btn-secondary:hover {
+    background: #ffffff;
+    color: #B86B4B;
+  }
+
+  .categories-section {
+    margin-top: 68px;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e3da;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 400;
+    color: #333533;
+    letter-spacing: 0.6px;
+  }
+
+  .section-sub {
+    margin: 0;
+    font-size: 15px;
+    color: #7a746c;
+  }
+
+  .view-all {
+    font-size: 14.5px;
+    font-weight: 400;
+    color: #364D3E;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .view-all:hover {
+    color: #B86B4B;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .cat-card {
+    display: flex;
+    flex-direction: column;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 3px solid #364D3E;
+    padding: 24px 22px;
+    border-radius: 4px;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .cat-card.terracotta-top {
+    border-top-color: #B86B4B;
+  }
+
+  .cat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+  }
+
+  .cat-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #8a8278;
+    margin-bottom: 8px;
+  }
+
+  .cat-card h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .cat-card p {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #66615b;
+    flex: 1;
+  }
+
+  .cat-meta {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #364D3E;
+  }
+
+  .cat-card:hover .cat-meta {
+    color: #B86B4B;
+  }
+
+  .featured-section {
+    margin-top: 72px;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e8e4de;
+    background: #ffffff;
+    border-radius: 4px;
+    transition: box-shadow 0.3s, transform 0.3s;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .card-img {
+    aspect-ratio: 16 / 10;
+    background: #f3f0eb;
+    display: block;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .card-img img {
+    transform: scale(1.04);
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .categoria {
+    align-self: flex-start;
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .categoria:hover {
+    background: #364D3E;
+    color: #ffffff;
+  }
+
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 18.5px;
+    font-weight: 400;
+    color: #333533;
+    line-height: 1.35;
+  }
+
+  .card h3 a:hover {
+    color: #364D3E;
+  }
+
+  .resumo {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: #6f6a64;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #f1ede6;
+  }
+
+  .data {
+    font-size: 12.5px;
+    color: #9c958b;
+  }
+
+  .read-more {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #364D3E;
+  }
+
+  .read-more:hover {
+    color: #B86B4B;
+  }
+
+  .editorial-method {
+    margin-top: 76px;
+    background: #faf8f5;
+    border: 1px solid #e5dfd6;
+    border-left: 4px solid #364D3E;
+    border-radius: 4px;
+    padding: 40px 38px;
+  }
+
+  .method-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .method-copy h2 {
+    margin: 0 0 14px;
+    font-size: 26px;
+    font-weight: 400;
+    color: #333533;
+    line-height: 1.3;
+  }
+
+  .method-copy p {
+    margin: 0 0 18px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #5f5a54;
+  }
+
+  .method-link {
+    font-size: 15px;
+    font-weight: 500;
+    color: #364D3E;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .method-link:hover {
+    color: #B86B4B;
+  }
+
+  .method-points {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .point {
+    background: #ffffff;
+    border: 1px solid #e7e1d8;
+    padding: 16px 18px;
+    border-radius: 4px;
+  }
+
+  .point strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #333533;
+    margin-bottom: 4px;
+  }
+
+  .point span {
+    font-size: 14px;
+    color: #6a655f;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1050px) {
+    .categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .method-inner {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
   }
 
   @media (max-width: 1000px) {
     .page {
       padding: 30px 16px 60px;
+    }
+
+    .hero {
+      min-height: 440px;
+    }
+
+    .hero-overlay {
+      padding: 30px 22px;
+    }
+
+    .hero-overlay h1 {
+      font-size: 26px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .categories-grid,
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .editorial-method {
+      padding: 26px 20px;
     }
   }
 </style>

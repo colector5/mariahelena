@@ -1,0 +1,316 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import { ExitIntentPopup } from '../../components/ExitIntentPopup.tsx';
+import { articles } from '../../data/articles';
+
+const authorPosts = articles.filter((a) => a.author === 'carolina');
+---
+
+<Layout
+  title="Carolina Mendes — Arquiteta e Redatora Especialista | Arquitetura, Interiores, Reformas e Jardim"
+  description="Conheça Carolina Mendes, arquiteta e designer de interiores com mais de 20 anos de experiência em projetos residenciais, mostras e planejamento de reformas."
+  canonicalUrl="https://mariahelenatorres.com/author/carolina-mendes"
+  ogImage="/images/autora.webp"
+>
+  <div class="page" itemscope itemtype="https://schema.org/ProfilePage">
+    <Header active="/sobre" />
+
+    <section class="author-hero" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person">
+      <div class="avatar-wrap">
+        <img
+          src="/images/autora.webp"
+          alt="Carolina Mendes — Arquiteta, Designer de Interiores e Redatora Especialista"
+          width="280"
+          height="280"
+          itemprop="image"
+        />
+      </div>
+
+      <div class="hero-info">
+        <span class="eyebrow">Arquitetura, Interiores & Reforma</span>
+        <h1 itemprop="name">Carolina Mendes</h1>
+        <p class="role" itemprop="jobTitle">
+          Arquiteta, Designer de Interiores e Redatora Especialista
+        </p>
+        <p class="quote">
+          “Um bom projeto nasce do equilíbrio entre luz natural, circulação fluida, materiais honestos e respeito à rotina real de quem habita a casa.”
+        </p>
+      </div>
+    </section>
+
+    <section class="bio-section">
+      <h2>Formação e Experiência Profissional</h2>
+      <p>
+        Graduada em <strong>Arquitetura e Urbanismo</strong> com especialização em <strong>Design de Interiores</strong>, Carolina Mendes acumula mais de 20 anos de experiência prática em projetos residenciais, comerciais, desenho de mobiliário e participação em mostras de arquitetura e decoração no Rio de Janeiro, como Mostra Morar + por Menos e Rio + Design.
+      </p>
+      <p>
+        No portal <strong>Arquitetura, Interiores, Reformas e Jardim</strong>, atua como redatora e colunista técnica responsável pelas pautas de composição de ambientes, escolha de paletas e materiais, iluminação residencial, aproveitamento de pequenos espaços e planejamento seguro de reformas.
+      </p>
+    </section>
+
+    <section class="articles-section">
+      <div class="section-head">
+        <h2>Artigos Publicados por Carolina Mendes ({authorPosts.length})</h2>
+        <a href="/decoracao-de-interiores">Ver Decoração de Interiores →</a>
+      </div>
+
+      <div class="posts-grid">
+        {authorPosts.map((post) => (
+          <article class="card">
+            <a href={post.url} class="card-img" aria-label={post.title}>
+              <img src={post.image} alt={post.title} width="800" height="533" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <a href={`/${post.categorySlug}`} class="categoria">{post.category}</a>
+              <h3><a href={post.url}>{post.title}</a></h3>
+              <p class="resumo">{post.excerpt}</p>
+              <div class="card-footer">
+                <time datetime={post.isoDate} class="data">{post.date}</time>
+                <a href={post.url} class="read-more">Ler artigo →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 80px;
+  }
+
+  .author-hero {
+    margin: 32px 0 48px;
+    padding: 40px;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 4px solid #364D3E;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 38px;
+    align-items: center;
+  }
+
+  .avatar-wrap {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #e7e1d8;
+    background: #eae5dc;
+  }
+
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+
+  .hero-info h1 {
+    margin: 0 0 6px;
+    font-size: 36px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .role {
+    margin: 0 0 16px;
+    font-size: 16.5px;
+    font-weight: 400;
+    color: #B86B4B;
+  }
+
+  .quote {
+    margin: 0;
+    font-size: 16.5px;
+    font-style: italic;
+    line-height: 1.65;
+    color: #5a5550;
+    border-left: 3px solid #364D3E;
+    padding-left: 16px;
+  }
+
+  .bio-section {
+    max-width: 920px;
+    margin-bottom: 56px;
+  }
+
+  .bio-section h2,
+  .section-head h2 {
+    margin: 0 0 18px;
+    font-size: 26px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .bio-section p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    line-height: 1.78;
+    color: #4f4a45;
+  }
+
+  .bio-section strong {
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #e7e1d8;
+  }
+
+  .section-head h2 {
+    margin: 0;
+  }
+
+  .section-head a {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #364D3E;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e8e4de;
+    background: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .card-img {
+    aspect-ratio: 16 / 10;
+    background: #f3f0eb;
+    display: block;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .categoria {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #333533;
+    line-height: 1.35;
+  }
+
+  .resumo {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: #6f6a64;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #f1ede6;
+  }
+
+  .data {
+    font-size: 12.5px;
+    color: #9c958b;
+  }
+
+  .read-more {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #364D3E;
+  }
+
+  @media (max-width: 1000px) {
+    .page {
+      padding: 30px 16px 60px;
+    }
+
+    .author-hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 28px 22px;
+    }
+
+    .avatar-wrap {
+      margin: 0 auto;
+      width: 180px;
+      height: 180px;
+    }
+
+    .quote {
+      text-align: left;
+    }
+
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

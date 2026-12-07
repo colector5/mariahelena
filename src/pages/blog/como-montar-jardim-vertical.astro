@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import { ComoMontarJardimVertical } from '../../components/jardim/ComoMontarJardimVertical.tsx';
+import { ExitIntentPopup } from '../../components/ExitIntentPopup.tsx';
+---
+
+<Layout
+  title="Como Montar um Jardim Vertical na Varanda ou Sala: Passo a Passo | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda a planejar, impermeabilizar a parede, escolher a estrutura certa e selecionar as melhores plantas para montar um jardim vertical durável em casa."
+  canonicalUrl="https://mariahelenatorres.com/blog/como-montar-jardim-vertical"
+  ogImage="/images/blog/jardim_vertical_varanda_capa.webp"
+>
+  <div class="page">
+    <Header active="/jardim" />
+    <ComoMontarJardimVertical client:idle />
+  </div>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 80px;
+  }
+
+  @media (max-width: 1000px) {
+    .page {
+      padding: 30px 16px 60px;
+    }
+  }
+</style>
