@@ -7,7 +7,16 @@ import { articles as rocadeiraArticles } from '../data/articlesrocadeiras';
 
 const heroImage = '/images/home.webp';
 const heroCaption = 'ARQUITETURA, INTERIORES, REFORMAS E JARDIM';
-const featuredArticles = articles.slice(0, 6);
+const featuredArticles = [
+  ...rocadeiraArticles.slice(0, 4).map((item) => ({
+    ...item,
+    category: 'Jardim',
+    categorySlug: 'jardim' as const,
+    date: '',
+    isoDate: '',
+  })),
+  ...articles.slice(4, 6),
+];
 const totalArticlesCount = articles.length + rocadeiraArticles.length;
 ---
 
@@ -89,7 +98,11 @@ const totalArticlesCount = articles.length + rocadeiraArticles.length;
               <h3><a href={post.url}>{post.title}</a></h3>
               <p class="resumo">{post.excerpt}</p>
               <div class="card-footer">
-                <time datetime={post.isoDate} class="data">{post.date}</time>
+                {post.date ? (
+                  <time datetime={post.isoDate} class="data">{post.date}</time>
+                ) : (
+                  <span class="data">Guia Técnico</span>
+                )}
                 <a href={post.url} class="read-more">Ler artigo →</a>
               </div>
             </div>
