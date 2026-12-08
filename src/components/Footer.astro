@@ -15,16 +15,26 @@ const currentYear = new Date().getFullYear();
       </div>
 
       <div class="footer-nap">
-        <h3>Informações de Contato</h3>
+        <h3>Informações de Contato (NAP)</h3>
         <address class="nap-list">
           <div class="nap-item">
             <span class="nap-label">Portal / Publicação:</span>
             <span itemprop="name">Arquitetura, Interiores, Reformas e Jardim</span>
           </div>
+          <div class="nap-item" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+            <span class="nap-label">Endereço:</span>
+            <span>
+              <span itemprop="streetAddress">Avenida dos Tamarindos, nº 214 – Centro</span> –
+              <span itemprop="addressLocality">Petrolina</span>, <span itemprop="addressRegion">PE</span> –
+              CEP <span itemprop="postalCode">56300-000</span>
+            </span>
+          </div>
           <div class="nap-item">
-            <span class="nap-label">Atendimento:</span>
-            <span>Redação & Equipe Editorial</span>
-            <small class="nap-hours">(Segunda a sexta, das 9h às 18h)</small>
+            <span class="nap-label">Telefone:</span>
+            <span>
+              <a href="tel:+5587996412248" itemprop="telephone">(87) 99641-2248</a>
+              <small class="nap-hours">(Atendimento de segunda a sexta, das 9h às 18h)</small>
+            </span>
           </div>
           <div class="nap-item">
             <span class="nap-label">E-mail:</span>

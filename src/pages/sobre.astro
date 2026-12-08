@@ -171,6 +171,31 @@ const frentes = [
       </p>
     </section>
 
+    <section class="bloco-nap" itemscope itemtype="https://schema.org/Organization">
+      <h2>Informações de Contato e Localização</h2>
+      <meta itemprop="name" content="Arquitetura, Interiores, Reformas e Jardim" />
+      <div class="nap-sobre-grid">
+        <div class="nap-sobre-item" itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+          <span class="nap-sobre-label">Endereço</span>
+          <p>
+            <span itemprop="streetAddress">Avenida dos Tamarindos, nº 214 – Centro</span><br />
+            <span itemprop="addressLocality">Petrolina</span>, <span itemprop="addressRegion">PE</span> – CEP <span itemprop="postalCode">56300-000</span>
+          </p>
+        </div>
+        <div class="nap-sobre-item">
+          <span class="nap-sobre-label">Telefone</span>
+          <p>
+            <a href="tel:+5587996412248" itemprop="telephone">(87) 99641-2248</a><br />
+            <span class="nap-sobre-hours">(Atendimento de segunda a sexta, das 9h às 18h)</span>
+          </p>
+        </div>
+        <div class="nap-sobre-item">
+          <span class="nap-sobre-label">E-mail</span>
+          <p><a href="mailto:projetosmautex@gmail.com" itemprop="email">projetosmautex@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="cta-final">
       <h2>Explore Nossos Conteúdos</h2>
       <p>
@@ -452,6 +477,57 @@ const frentes = [
     color: #B86B4B;
   }
 
+  .bloco-nap {
+    margin-bottom: 56px;
+    padding: 32px 36px;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 3px solid #B86B4B;
+  }
+
+  .bloco-nap h2 {
+    margin-bottom: 22px;
+    font-size: 22px;
+  }
+
+  .nap-sobre-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .nap-sobre-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #8a8278;
+    margin-bottom: 6px;
+  }
+
+  .nap-sobre-item p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #333533;
+  }
+
+  .nap-sobre-item a {
+    color: #333533;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nap-sobre-item a:hover {
+    color: #B86B4B;
+  }
+
+  .nap-sobre-hours {
+    font-size: 13.5px;
+    color: #7a746c;
+  }
+
   .cta-final {
     text-align: center;
     padding: 46px 28px;
@@ -533,7 +609,13 @@ const frentes = [
       grid-template-columns: 1fr;
     }
 
-    .bloco-transparencia {
+    .nap-sobre-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .bloco-transparencia,
+    .bloco-nap {
       padding: 26px 20px;
     }
   }
