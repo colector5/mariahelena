@@ -123,7 +123,7 @@ export const TamanhoFioNylonRocadeira: React.FC = () => {
                 className="flex items-center gap-3 hover:text-[#166534] transition-colors font-bold group bg-white pr-4 rounded-full border border-[#e7e1d8]"
               >
                 <img
-                  src="/images/autores/José Ailton da Silva-thumb.webp"
+                  src="/images/autores/jose-ailton-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}
@@ -754,7 +754,7 @@ export const TamanhoFioNylonRocadeira: React.FC = () => {
         <div className="w-full flex justify-center mt-12 mb-4">
           <a href="/author/jose-ailton/" aria-label="Ver perfil operacional de José Ailton da Silva">
             <img
-              src="/images/autores/José Ailton da Silva-thumb.webp"
+              src="/images/autores/jose-ailton-thumb.webp"
               alt="José Ailton da Silva"
               width={112}
               height={112}

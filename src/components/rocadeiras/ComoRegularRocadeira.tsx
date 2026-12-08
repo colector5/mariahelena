@@ -146,7 +146,7 @@ export const ComoRegularRocadeira: React.FC = () => {
                 className="flex items-center gap-3 hover:text-[#166534] transition-colors font-bold group bg-white pr-4 rounded-full border border-[#e7e1d8]"
               >
                 <img
-                  src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+                  src="/images/autores/carlos-henrique-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}

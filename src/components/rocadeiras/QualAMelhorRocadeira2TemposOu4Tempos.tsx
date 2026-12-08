@@ -147,7 +147,7 @@ export const QualAMelhorRocadeira2TemposOu4Tempos: React.FC = () => {
                 className="flex items-center gap-2 text-[#333533] hover:text-[#166534] transition-colors font-semibold group"
               >
                 <img
-                  src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+                  src="/images/autores/carlos-henrique-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}
@@ -670,7 +670,7 @@ export const QualAMelhorRocadeira2TemposOu4Tempos: React.FC = () => {
         <div className="w-full flex justify-center mt-12 mb-4">
           <a href="/author/carlos-henrique/" aria-label="Ver perfil técnico de Carlos Henrique Menezes">
             <img
-              src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+              src="/images/autores/carlos-henrique-thumb.webp"
               alt="Carlos Henrique Menezes"
               width={112}
               height={112}

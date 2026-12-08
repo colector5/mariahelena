@@ -136,7 +136,7 @@ export const LimpezaTerrenoComRocadeira: React.FC = () => {
                 className="flex items-center gap-2 text-[#333533] hover:text-[#166534] transition-colors font-semibold group"
               >
                 <img
-                  src="/images/autores/José Ailton da Silva-thumb.webp"
+                  src="/images/autores/jose-ailton-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}
@@ -749,7 +749,7 @@ export const LimpezaTerrenoComRocadeira: React.FC = () => {
         <div className="w-full flex justify-center mt-12 mb-4">
           <a href="/author/jose-ailton/" aria-label="Ver perfil operacional de José Ailton da Silva">
             <img
-              src="/images/autores/José Ailton da Silva-thumb.webp"
+              src="/images/autores/jose-ailton-thumb.webp"
               alt="José Ailton da Silva"
               width={112}
               height={112}

@@ -618,7 +618,7 @@ export const MelhorRocadeiraABateria: React.FC = () => {
             <div className="flex items-center gap-2">
               <a href="/author/carlos-henrique/" className="flex items-center gap-2 text-[#333533] hover:text-[#1a1a1a] transition-colors group">
                 <img
-                  src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+                  src="/images/autores/carlos-henrique-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}

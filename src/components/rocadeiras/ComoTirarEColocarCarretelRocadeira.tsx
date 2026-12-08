@@ -132,7 +132,7 @@ export const ComoTirarEColocarCarretelRocadeira: React.FC = () => {
                 className="flex items-center gap-3 hover:text-[#166534] transition-colors font-bold group bg-white pr-4 rounded-full border border-[#e7e1d8]"
               >
                 <img
-                  src="/images/autores/José Ailton da Silva.webp"
+                  src="/images/autores/jose-ailton.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}

@@ -444,7 +444,7 @@ export const RocadeiraNakasakiEBoa: React.FC = () => {
                 className="flex items-center gap-2 hover:text-[#166534] transition-colors font-semibold group"
               >
                 <img
-                  src="/images/autores/José Ailton da Silva-thumb.webp"
+                  src="/images/autores/jose-ailton-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}
@@ -1028,7 +1028,7 @@ export const RocadeiraNakasakiEBoa: React.FC = () => {
           <div className="w-full flex justify-center mt-10 mb-6">
             <a href="/author/jose-ailton/" aria-label="Ver perfil de campo de José Ailton da Silva">
               <img
-                src="/images/autores/José Ailton da Silva-thumb.webp"
+                src="/images/autores/jose-ailton-thumb.webp"
                 alt="José Ailton da Silva"
                 width={128}
                 height={128}

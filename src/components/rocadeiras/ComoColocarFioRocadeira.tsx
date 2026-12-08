@@ -146,7 +146,7 @@ export const ComoColocarFioRocadeira: React.FC = () => {
                 className="flex items-center gap-3 hover:text-[#166534] transition-colors font-bold group bg-white pr-4 rounded-full border border-[#e7e1d8]"
               >
                 <img
-                  src="/images/autores/José Ailton da Silva-thumb.webp"
+                  src="/images/autores/jose-ailton-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}

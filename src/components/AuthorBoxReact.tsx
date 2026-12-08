@@ -97,7 +97,7 @@ export const AuthorBoxReact: React.FC<Props> = ({ tipo = 'carolina' }) => {
         aria-label="Sobre o autor"
       >
         <img
-          src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+          src="/images/autores/carlos-henrique-thumb.webp"
           alt="Carlos Henrique Menezes — Técnico Especialista em Mecânica de Roçadeiras"
           width={68}
           height={68}

@@ -260,7 +260,7 @@ export const RocadeiraHusqvarna131rEBoa: React.FC = () => {
                 className="flex items-center gap-2 hover:text-[#166534] transition-colors font-semibold group"
               >
                 <img
-                  src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+                  src="/images/autores/carlos-henrique-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}
@@ -1283,7 +1283,7 @@ export const RocadeiraHusqvarna131rEBoa: React.FC = () => {
           <div className="w-full flex justify-center mb-8">
             <a href="/author/carlos-henrique/" aria-label="Ver perfil técnico de Carlos Henrique Menezes">
               <img
-                src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+                src="/images/autores/carlos-henrique-thumb.webp"
                 alt="Carlos Henrique Menezes"
                 width={128}
                 height={128}

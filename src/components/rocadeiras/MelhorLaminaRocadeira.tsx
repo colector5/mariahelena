@@ -423,7 +423,7 @@ export const MelhorLaminaRocadeira: React.FC = () => {
               className="flex items-center gap-2 text-[#1a1a1a] font-bold hover:text-[#166534] transition-colors bg-white pr-4 py-1 pl-1 rounded-full border border-[#e7e1d8]"
             >
               <img
-                src="/images/autores/José Ailton da Silva-thumb.webp"
+                src="/images/autores/jose-ailton-thumb.webp"
                 alt=""
                 aria-hidden="true"
                 width={32}
@@ -1255,7 +1255,7 @@ export const MelhorLaminaRocadeira: React.FC = () => {
           <div className="w-full flex justify-center mt-10 mb-4">
             <a href="/author/jose-ailton/" aria-label="Ver perfil operacional de José Ailton da Silva">
               <img
-                src="/images/autores/José Ailton da Silva-thumb.webp"
+                src="/images/autores/jose-ailton-thumb.webp"
                 alt="José Ailton da Silva"
                 width={112}
                 height={112}

@@ -203,7 +203,7 @@ export const RocadeiraStihlFs120EBoa: React.FC = () => {
                 className="flex items-center gap-2 hover:text-[#166534] transition-colors font-semibold group"
               >
                 <img
-                  src="/images/autores/Carlos Henrique Menezes-thumb.webp"
+                  src="/images/autores/carlos-henrique-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}
@@ -942,7 +942,7 @@ export const RocadeiraStihlFs120EBoa: React.FC = () => {
           <div className="w-full flex justify-center my-6">
             <a href="/author/carlos-henrique/" aria-label="Perfil de Carlos Henrique Menezes">
               <img
-                src="/images/autores/Carlos Henrique Menezes.webp"
+                src="/images/autores/carlos-henrique.webp"
                 alt="Carlos Henrique Menezes"
                 width={128}
                 height={128}

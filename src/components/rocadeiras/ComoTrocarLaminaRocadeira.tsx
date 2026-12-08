@@ -137,7 +137,7 @@ export const ComoTrocarLaminaRocadeira: React.FC = () => {
             <div className="flex items-center gap-2">
               <a href="/author/jose-ailton/" className="flex items-center gap-2 text-[#333533] hover:text-[#1a1a1a] transition-colors group">
                 <img
-                  src="/images/autores/José Ailton da Silva-thumb.webp"
+                  src="/images/autores/jose-ailton-thumb.webp"
                   alt=""
                   aria-hidden="true"
                   width={32}
