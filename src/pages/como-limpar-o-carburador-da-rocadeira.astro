@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoLimparOCarburadorDaRocadeira } from '../components/rocadeiras/ComoLimparOCarburadorDaRocadeira';
+---
+
+<Layout
+  title="Como Limpar o Carburador da Roçadeira Passo a Passo | Arquitetura, Interiores, Reformas e Jardim"
+  description="Seu motor falha ao acelerar? Aprenda como limpar o carburador da roçadeira passo a passo, a ordem das membranas, por que evitar WD-40 e recupere a força."
+  canonicalUrl="https://mariahelenatorres.com/como-limpar-o-carburador-da-rocadeira"
+  ogImage="/images/rocadeiras/como-limpar-o-carburador-da-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoLimparOCarburadorDaRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

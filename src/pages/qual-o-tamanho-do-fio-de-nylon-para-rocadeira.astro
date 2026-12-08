@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { TamanhoFioNylonRocadeira } from '../components/rocadeiras/TamanhoFioNylonRocadeira';
+import { ExitIntentPopupfiodenylonpararocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopupfiodenylonpararocadeira';
+---
+
+<Layout
+  title="Tamanho do Fio de Nylon para Roçadeira: Espessura e Como Escolher | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual o tamanho do fio de nylon para roçadeira ideal? Veja a tabela de espessura (1,6 mm a 3,3 mm), ponta certa de 15 a 20 cm, metragem por carretel e hidratação 24h."
+  canonicalUrl="https://mariahelenatorres.com/qual-o-tamanho-do-fio-de-nylon-para-rocadeira"
+  ogImage="/images/rocadeiras/qual-o-tamanho-do-fio-de-nylon-para-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <TamanhoFioNylonRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

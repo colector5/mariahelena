@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraStihlFs120EBoa } from '../components/rocadeiras/RocadeiraStihlFs120EBoa';
+---
+
+<Layout
+  title="Roçadeira STIHL FS 120 é Boa em 2026? Análise de Bancada | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira STIHL FS 120 é boa mesmo? Avaliamos o motor 30,8 cm³, potência, consumo, autonomia, prós e contras na prática para chácaras e sítios."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-stihl-fs-120-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-stihl-fs-120-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraStihlFs120EBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

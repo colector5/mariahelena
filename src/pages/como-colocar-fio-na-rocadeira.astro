@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoColocarFioRocadeira } from '../components/rocadeiras/ComoColocarFioRocadeira';
+import { ExitIntentPopupfiodenylonpararocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopupfiodenylonpararocadeira';
+---
+
+<Layout
+  title="Como Colocar Fio de Nylon na Roçadeira (Gasolina e Elétrica) sem Embolar | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como colocar fio de nylon na roçadeira (carretel manual, automático bate-libera e roçadeira elétrica) passo a passo sem embolar ou travar a linha."
+  canonicalUrl="https://mariahelenatorres.com/como-colocar-fio-na-rocadeira"
+  ogImage="/images/rocadeiras/1/como colocar fio na roçadeira\u200b.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoColocarFioRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -13,7 +13,27 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: 'ensure-react-dev-runtime',
+        apply: 'serve',
+        config() {
+          return {
+            define: {
+              'process.env.NODE_ENV': '"development"',
+            },
+            optimizeDeps: {
+              esbuildOptions: {
+                define: {
+                  'process.env.NODE_ENV': '"development"',
+                },
+              },
+            },
+          };
+        },
+      },
+    ],
   },
   redirects: {
     '/proj-residenciais': { status: 301, destination: '/' },

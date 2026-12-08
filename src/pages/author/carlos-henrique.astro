@@ -1,0 +1,424 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import { ExitIntentPopup } from '../../components/ExitIntentPopup.tsx';
+import { articles as rocadeiraArticles } from '../../data/articlesrocadeiras';
+
+const carlosPublishedUrls = new Set([
+  '/melhor-rocadeira',
+  '/rocadeira-husqvarna-131r-e-boa',
+  '/melhor-rocadeira-a-bateria',
+  '/como-montar-rocadeira-nakasaki',
+  '/como-regular-rocadeira',
+  '/rocadeira-eletrica-ou-a-gasolina',
+  '/melhor-rocadeira-costal',
+  '/rocadeira-toyama-e-boa',
+  '/rocadeira-toyama-tbc63-e-boa',
+  '/rocadeira-toyama-rt52l-e-boa',
+  '/rocadeira-vulcan-e-boa',
+  '/rocadeira-toyama-tbc43h-e-boa',
+  '/rocadeira-brudden-e-boa',
+  '/rocadeira-toyama-tbc43x-e-boa',
+  '/qual-a-melhor-gasolina-para-rocadeira',
+  '/rocadeira-tekna-e-boa',
+  '/qual-a-melhor-rocadeira-2-tempos-ou-4-tempos',
+  '/rocadeira-branco-e-boa',
+  '/rocadeira-garthen-e-boa',
+  '/qual-a-melhor-rocadeira-da-stihl',
+  '/rocadeira-stihl-fs-120-e-boa',
+]);
+
+const authorPosts = rocadeiraArticles.filter((a) => carlosPublishedUrls.has(a.url));
+---
+
+<Layout
+  title="Carlos Henrique Menezes — Técnico Especialista em Mecânica de Roçadeiras | Arquitetura, Interiores, Reformas e Jardim"
+  description="Conheça Carlos Henrique Menezes, técnico especialista com mais de 15 anos de experiência prática em manutenção mecânica, motores 2T/4T e equipamentos de jardim e área externa."
+  canonicalUrl="https://mariahelenatorres.com/author/carlos-henrique"
+  ogImage="/images/autores/Carlos Henrique Menezes.webp"
+>
+  <div class="page" itemscope itemtype="https://schema.org/ProfilePage">
+    <Header active="/sobre" />
+
+    <section class="author-hero" itemprop="mainEntity" itemscope itemtype="https://schema.org/Person">
+      <div class="avatar-wrap">
+        <img
+          src="/images/autores/Carlos Henrique Menezes.webp"
+          alt="Carlos Henrique Menezes — Técnico Especialista em Mecânica de Roçadeiras"
+          width="280"
+          height="280"
+          itemprop="image"
+        />
+      </div>
+
+      <div class="hero-info">
+        <span class="eyebrow">Mecânica & Equipamentos de Área Externa</span>
+        <h1 itemprop="name">Carlos Henrique Menezes</h1>
+        <p class="role" itemprop="jobTitle">
+          Técnico Especialista em Mecânica de Roçadeiras e Motores
+        </p>
+        <p class="quote">
+          “Máquinas falam através do seu funcionamento. Entender sua mecânica é prolongar sua vida útil e garantir a máxima potência.”
+        </p>
+      </div>
+    </section>
+
+    <section class="bio-section">
+      <h2>Trajetória Técnica e Experiência de Bancada</h2>
+      <p>
+        Sou o <strong>Carlos Henrique Menezes</strong>, técnico em mecânica com mais de <strong>15 anos de experiência</strong> dedicados à manutenção, preparação e análise de motores de roçadeiras a gasolina (2T e 4T), elétricas e a bateria.
+      </p>
+      <p>
+        Durante minha carreira em oficina, atuei diretamente no diagnóstico de falhas mecânicas, regulagem de carburadores, reparo de embreagens e caixas de transmissão, desenvolvendo um olhar clínico sobre a real resistência dos componentes sob uso pesado.
+      </p>
+      <p>
+        Aqui no portal <strong>Arquitetura, Interiores, Reformas e Jardim</strong>, minha missão é analisar cada equipamento tecnicamente: tipo de motorização, entrega de torque, sistema antivibração, consumo de combustível e disponibilidade de peças de reposição no Brasil — garantindo recomendações baseadas em engenharia real e confiabilidade mecânica a longo prazo.
+      </p>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Motores 2T / 4T</h3>
+          <p>Diagnóstico profundo de combustão, carburação e entrega de desempenho real.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Transmissão & Peças</h3>
+          <p>Análise de eixos rígidos, embreagens centrífugas, rolamentos e caixas de engrenagens.</p>
+        </div>
+        <div class="skill-card">
+          <h3>Vida Útil & Eficiência</h3>
+          <p>Avaliação de desgaste de componentes internos, consumo, torque e vibração (m/s²).</p>
+        </div>
+      </div>
+
+      <div class="factors-box">
+        <h3>Fatores que Analiso em Cada Avaliação Técnica</h3>
+        <ul>
+          <li>Qualidade dos rolamentos e sistema de lubrificação.</li>
+          <li>Vibração transmitida ao operador (m/s²).</li>
+          <li>Facilidade de acesso para manutenção preventiva.</li>
+          <li>Durabilidade do sistema de partida (retrátil ou elétrico).</li>
+          <li>Resistência de materiais e blindagem contra detritos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="articles-section">
+      <div class="section-head">
+        <h2>Análises e Guias Publicados por Carlos Henrique ({authorPosts.length})</h2>
+        <a href="/ferramentas-para-casa">Ver editoria de Ferramentas →</a>
+      </div>
+
+      <div class="posts-grid">
+        {authorPosts.map((post) => (
+          <article class="card">
+            <a href={post.url} class="card-img" aria-label={post.title}>
+              <img src={post.image} alt={post.title} width="800" height="533" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <a href="/ferramentas-para-casa" class="categoria">Ferramentas & Jardim</a>
+              <h3><a href={post.url}>{post.title}</a></h3>
+              <p class="resumo">{post.excerpt}</p>
+              <div class="card-footer">
+                <a href={post.url} class="read-more">Ler análise →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 80px;
+  }
+
+  .author-hero {
+    margin: 32px 0 48px;
+    padding: 40px;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 4px solid #364D3E;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 38px;
+    align-items: center;
+  }
+
+  .avatar-wrap {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #e7e1d8;
+    background: #eae5dc;
+  }
+
+  .avatar-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+
+  .hero-info h1 {
+    margin: 0 0 6px;
+    font-size: 36px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .role {
+    margin: 0 0 16px;
+    font-size: 16.5px;
+    font-weight: 400;
+    color: #B86B4B;
+  }
+
+  .quote {
+    margin: 0;
+    font-size: 16.5px;
+    font-style: italic;
+    line-height: 1.65;
+    color: #5a5550;
+    border-left: 3px solid #B86B4B;
+    padding-left: 16px;
+  }
+
+  .bio-section {
+    max-width: 920px;
+    margin-bottom: 64px;
+  }
+
+  .bio-section h2,
+  .section-head h2 {
+    margin: 0 0 18px;
+    font-size: 26px;
+    font-weight: 400;
+    color: #333533;
+  }
+
+  .bio-section p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    line-height: 1.78;
+    color: #4f4a45;
+  }
+
+  .bio-section strong {
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .skill-card {
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-top: 3px solid #364D3E;
+    padding: 22px 20px;
+    border-radius: 4px;
+  }
+
+  .skill-card:nth-child(2) {
+    border-top-color: #B86B4B;
+  }
+
+  .skill-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .skill-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #66615b;
+  }
+
+  .factors-box {
+    margin-top: 34px;
+    padding: 26px 28px;
+    background: #faf8f5;
+    border: 1px solid #e7e1d8;
+    border-left: 4px solid #364D3E;
+    border-radius: 4px;
+  }
+
+  .factors-box h3 {
+    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 500;
+    color: #333533;
+  }
+
+  .factors-box ul {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #4f4a45;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #e7e1d8;
+  }
+
+  .section-head h2 {
+    margin: 0;
+  }
+
+  .section-head a {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #364D3E;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e8e4de;
+    background: #ffffff;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .card-img {
+    aspect-ratio: 16 / 10;
+    background: #f3f0eb;
+    display: block;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .categoria {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #364D3E;
+    background: #eef2ef;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #333533;
+    line-height: 1.35;
+  }
+
+  .resumo {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: #6f6a64;
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 12px;
+    border-top: 1px solid #f1ede6;
+  }
+
+  .read-more {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #364D3E;
+  }
+
+  @media (max-width: 1000px) {
+    .page {
+      padding: 30px 16px 60px;
+    }
+
+    .author-hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding: 28px 22px;
+    }
+
+    .avatar-wrap {
+      margin: 0 auto;
+      width: 180px;
+      height: 180px;
+    }
+
+    .quote {
+      text-align: left;
+    }
+
+    .skills-grid,
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

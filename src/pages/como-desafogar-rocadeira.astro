@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoDesafogarRocadeira } from '../components/rocadeiras/ComoDesafogarRocadeira';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Como Desafogar Roçadeira em 2 Minutos [Passo a Passo] | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira afogada com cheiro de gasolina e vela molhada? Veja o atalho do acelerador sem chaves e a drenagem do cilindro em 5 passos para Stihl, Toyama e 2T."
+  canonicalUrl="https://mariahelenatorres.com/como-desafogar-rocadeira"
+  ogImage="/images/rocadeiras/como desafogar roçadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoDesafogarRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { QualAMelhorRocadeiraCostalOuLateral } from '../components/rocadeiras/QualAMelhorRocadeiraCostalOuLateral';
+---
+
+<Layout
+  title="Qual a Melhor Roçadeira: Costal ou Lateral? Como Escolher | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira lateral ou costal: qual a melhor para o seu terreno? Compare eixo rígido vs. flexível, ergonomia em barrancos, manutenção e saiba qual comprar."
+  canonicalUrl="https://mariahelenatorres.com/qual-a-melhor-rocadeira-costal-ou-lateral"
+  ogImage="/images/rocadeiras/qual-a-melhor-rocadeira-costal-ou-lateral.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <QualAMelhorRocadeiraCostalOuLateral client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

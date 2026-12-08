@@ -1,5 +1,11 @@
 import React from 'react';
-import { products, type ProductId } from '../data/products';
+import { products, type ProductId as PortalProductId, type Product } from '../data/products';
+import {
+  products as rocadeiraProducts,
+  type ProductId as RocadeiraProductId,
+} from '../data/productsrocadeira';
+
+export type ProductId = PortalProductId | RocadeiraProductId;
 
 const ShoppingBagIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
   <svg
@@ -46,14 +52,23 @@ interface Props {
 
 export const AffiliateCard: React.FC<Props> = ({ id, productId, compact = false }) => {
   const targetId = id || productId;
-  const product = targetId ? products[targetId] : undefined;
+  const portalProduct: Product | undefined = targetId
+    ? (products as Record<string, Product>)[targetId]
+    : undefined;
+  const rocadeiraProduct: Product | undefined = !portalProduct && targetId
+    ? (rocadeiraProducts as Record<string, Product>)[targetId]
+    : undefined;
+  const product: Product | undefined = portalProduct || rocadeiraProduct;
 
   if (!product) return <></>;
 
+  const imageDir = rocadeiraProduct ? '/images/rocadeiras' : '/images/blog';
   const imgSrc = product.image
     ? product.image.startsWith('/')
-      ? product.image
-      : `/images/blog/${product.image}`
+      ? rocadeiraProduct
+        ? product.image.replace(/^\/images\/blog\//, '/images/rocadeiras/')
+        : product.image
+      : `${imageDir}/${product.image}`
     : undefined;
 
   // Versão Compacta (para grades complementares e barras laterais)
@@ -117,10 +132,6 @@ export const AffiliateCard: React.FC<Props> = ({ id, productId, compact = false 
             <ShoppingBagIcon size={18} />
             <span>CONFERIR PREÇO E DISPONIBILIDADE</span>
           </a>
-
-          <p className="mt-3 mb-0 text-xs text-[#7a746c]">
-            * Link para loja parceira — eventual comissão não altera o preço para o leitor.
-          </p>
         </div>
       </div>
     </div>

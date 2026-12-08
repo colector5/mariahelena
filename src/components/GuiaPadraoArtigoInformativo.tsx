@@ -26,8 +26,10 @@
  *      • `reforma`                 ➔ `src/components/reforma/[Nome].tsx` ("Reforma")
  *      • `jardim`                  ➔ `src/components/jardim/[Nome].tsx` ("Jardim")
  *      • `ferramentas-para-casa`   ➔ `src/components/ferramentas-para-casa/[Nome].tsx` ("Ferramentas para Casa")
- *    - Qual será o slug da página `.astro`? (ex.: `src/pages/blog/[slug].astro` ➔ `/blog/[slug]`)
- *    - Confirmar inclusão no catálogo `src/data/articles.ts`.
+ *    - Qual será o slug da página `.astro`?
+ *      • Artigos existentes: `src/pages/blog/[slug].astro` ➔ `/blog/[slug]`
+ *      • Novos artigos copiados/migrados de casa, jardim e roçadeiras: `src/pages/[slug].astro` ➔ `/[slug]` (sem `/blog/`)
+ *    - Confirmar inclusão em `src/data/articles.ts` ou `src/data/articlesrocadeiras.ts`.
  *
  * ❓ 2. PALAVRA-CHAVE PRINCIPAL, TÍTULO H1 E META DESCRIPTION:
  *    - Qual a palavra-chave foco de SEO? (ex.: "como montar jardim vertical", "plantas ideais para apartamento")

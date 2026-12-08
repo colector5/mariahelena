@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoUsarRocadeira } from '../components/rocadeiras/ComoUsarRocadeira';
+---
+
+<Layout
+  title="Como Usar Roçadeira: Guia Completo e Seguro | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como usar roçadeira a gasolina, elétrica ou a bateria com segurança: ajuste do cinto a 10 cm do solo, postura sem cansaço, corte em 2 tempos e manutenção."
+  canonicalUrl="https://mariahelenatorres.com/como-usar-rocadeira"
+  ogImage="/images/rocadeiras/como-usar-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoUsarRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -14,28 +14,6 @@ const currentYear = new Date().getFullYear();
         </p>
       </div>
 
-      <div class="footer-links">
-        <h3>Categorias</h3>
-        <ul>
-          <li><a href="/decoracao-de-interiores">Decoração de Interiores</a></li>
-          <li><a href="/reforma">Reforma</a></li>
-          <li><a href="/jardim">Jardim</a></li>
-          <li><a href="/ferramentas-para-casa">Ferramentas para Casa</a></li>
-          <li><a href="/blog">Todos os Artigos</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-links">
-        <h3>Institucional</h3>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/sobre">Sobre Nós</a></li>
-          <li><a href="/contato">Contato</a></li>
-          <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
-          <li><a href="/sitemap.xml">Mapa do Site (Sitemap)</a></li>
-        </ul>
-      </div>
-
       <div class="footer-nap">
         <h3>Informações de Contato</h3>
         <address class="nap-list">
@@ -59,13 +37,7 @@ const currentYear = new Date().getFullYear();
     <div class="footer-bottom">
       <p>© {currentYear} Arquitetura, Interiores, Reformas e Jardim. Todos os direitos reservados.</p>
       <div class="footer-legal">
-        <a href="/sobre">Sobre</a>
-        <span aria-hidden="true">•</span>
         <a href="/politica-de-privacidade">Política de Privacidade e Transparência</a>
-        <span aria-hidden="true">•</span>
-        <a href="/contato">Contato</a>
-        <span aria-hidden="true">•</span>
-        <a href="/sitemap.xml">Sitemap</a>
         <span aria-hidden="true">•</span>
         <button type="button" class="cookie-trigger" data-open-cookies>Preferências de Cookies</button>
       </div>
@@ -84,14 +56,15 @@ const currentYear = new Date().getFullYear();
   .footer-inner {
     max-width: 1272px;
     margin: 0 auto;
-    padding: 56px 20px 32px;
+    padding: 52px 20px 30px;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.3fr 0.85fr 0.8fr 1.15fr;
-    gap: 36px;
-    padding-bottom: 40px;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 48px;
+    align-items: start;
+    padding-bottom: 36px;
     border-bottom: 1px solid #e2dcd3;
   }
 
@@ -105,12 +78,12 @@ const currentYear = new Date().getFullYear();
 
   .footer-desc {
     margin: 0;
+    max-width: 480px;
     font-size: 15px;
     line-height: 1.65;
     color: #6a655f;
   }
 
-  .footer-links h3,
   .footer-nap h3 {
     margin: 0 0 18px;
     font-size: 14px;
@@ -118,25 +91,6 @@ const currentYear = new Date().getFullYear();
     text-transform: uppercase;
     letter-spacing: 1.6px;
     color: #364D3E;
-  }
-
-  .footer-links ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .footer-links a {
-    font-size: 15px;
-    color: #5a5550;
-    transition: color 0.2s;
-  }
-
-  .footer-links a:hover {
-    color: #B86B4B;
   }
 
   .nap-list {
@@ -186,7 +140,7 @@ const currentYear = new Date().getFullYear();
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
-    padding-top: 24px;
+    padding-top: 22px;
     font-size: 13.5px;
     color: #7a746c;
   }
@@ -224,14 +178,7 @@ const currentYear = new Date().getFullYear();
     text-decoration: underline;
   }
 
-  @media (max-width: 1020px) {
-    .footer-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-    }
-  }
-
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .footer-grid {
       grid-template-columns: 1fr;
       gap: 28px;

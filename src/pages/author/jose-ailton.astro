@@ -3,8 +3,47 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import { ExitIntentPopup } from '../../components/ExitIntentPopup.tsx';
 import { articles } from '../../data/articles';
+import { articles as rocadeiraArticles } from '../../data/articlesrocadeiras';
 
-const authorPosts = articles.filter((a) => a.author === 'jose-ailton');
+const joseRocadeiraUrls = new Set([
+  '/qual-o-melhor-fio-de-nylon-para-rocadeira',
+  '/rocadeira-nakasaki-e-boa',
+  '/melhor-carretel-para-rocadeira',
+  '/qual-o-melhor-oleo-2-tempos-para-rocadeira',
+  '/como-ligar-rocadeira',
+  '/como-desafogar-rocadeira',
+  '/como-colocar-fio-na-rocadeira',
+  '/qual-o-tamanho-do-fio-de-nylon-para-rocadeira',
+  '/lamina-para-rocadeira',
+  '/como-tirar-e-colocar-o-carretel-da-rocadeira',
+  '/qual-o-melhor-oleo-para-rocadeira-toyama',
+  '/como-trocar-a-lamina-da-rocadeira',
+  '/como-amolar-disco-de-rocadeira',
+  '/qual-o-furo-da-lamina-da-rocadeira-stihl-220',
+  '/limpeza-de-terreno-com-rocadeira',
+  '/qual-a-melhor-rocadeira-costal-ou-lateral',
+  '/qual-a-melhor-cilindrada-para-rocadeira',
+  '/qual-a-melhor-graxa-para-rocadeira',
+  '/como-temperar-gasolina-para-rocadeira',
+  '/como-evitar-acidentes-com-rocadeira',
+  '/como-limpar-o-carburador-da-rocadeira',
+  '/como-usar-rocadeira',
+  '/como-guardar-rocadeira-a-gasolina',
+  '/como-usar-rocadeira-com-fio-de-nylon',
+]);
+
+const authorPosts = [
+  ...articles.filter((a) => a.author === 'jose-ailton'),
+  ...rocadeiraArticles
+    .filter((a) => joseRocadeiraUrls.has(a.url))
+    .map((a) => ({
+      ...a,
+      category: 'Ferramentas & Jardim',
+      categorySlug: 'jardim',
+      date: '',
+      isoDate: '',
+    })),
+];
 ---
 
 <Layout

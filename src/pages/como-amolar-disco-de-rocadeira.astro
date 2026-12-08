@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoAmolarDiscoRocadeira } from '../components/rocadeiras/ComoAmolarDiscoRocadeira';
+---
+
+<Layout
+  title="Como Amolar Disco de Roçadeira: Passo a Passo Seguro (Aço e Vídea) | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como amolar disco de roçadeira (aço e vídea) passo a passo com segurança. Veja qual lima usar, como evitar vibração no balanceamento e dicas práticas de campo!"
+  canonicalUrl="https://mariahelenatorres.com/como-amolar-disco-de-rocadeira"
+  ogImage="/images/rocadeiras/como-amolar-disco-de-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoAmolarDiscoRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

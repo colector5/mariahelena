@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraTeknaEBoa } from '../components/rocadeiras/RocadeiraTeknaEBoa';
+---
+
+<Layout
+  title="Roçadeira Tekna é Boa? Análise de 5 Modelos e Custo-Benefício | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira Tekna é boa? Descubra se vale a pena investir na marca, compare os modelos RL430XS, RL520AC-G2, RL520XS, BC1250SS e MF260AC-G2 e escolha sem erro."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-tekna-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-tekna-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraTeknaEBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

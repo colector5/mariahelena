@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorRocadeira } from '../components/rocadeiras/MelhorRocadeira';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Melhor Roçadeira As 9 Melhores de 2026 (Gasolina e Elétrica) | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual a melhor roçadeira? Analisamos a mecânica, potência e durabilidade das melhores opções a gasolina, elétricas e a bateria (Stihl, Husqvarna, Toyama e mais)!"
+  canonicalUrl="https://mariahelenatorres.com/melhor-rocadeira"
+  ogImage="/images/rocadeiras/1/melhor-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorRocadeiraABateria } from '../components/rocadeiras/MelhorRocadeiraABateria';
+---
+
+<Layout
+  title="Melhor Roçadeira a Bateria em 2026: Top 11 Modelos | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual a melhor roçadeira a bateria em 2026? Análise técnica de 11 modelos (Bosch, Makita, STIHL, Toyama e mais) com foco em torque, autonomia e durabilidade!"
+  canonicalUrl="https://mariahelenatorres.com/melhor-rocadeira-a-bateria"
+  ogImage="/images/rocadeiras/melhor-rocadeira-a-bateria.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorRocadeiraABateria client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

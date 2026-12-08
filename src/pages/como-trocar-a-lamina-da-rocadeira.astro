@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoTrocarLaminaRocadeira } from '../components/rocadeiras/ComoTrocarLaminaRocadeira';
+---
+
+<Layout
+  title="Como Trocar a Lâmina da Roçadeira: Passo a Passo Seguro | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como trocar a lâmina da roçadeira e como colocar o disco com segurança. Veja o sentido da rosca esquerda, ordem correta das arruelas e dicas práticas!"
+  canonicalUrl="https://mariahelenatorres.com/como-trocar-a-lamina-da-rocadeira"
+  ogImage="/images/rocadeiras/como-trocar-a-lamina-da-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoTrocarLaminaRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

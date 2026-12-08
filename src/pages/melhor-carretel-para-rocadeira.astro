@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorCarretelRocadeira } from '../components/rocadeiras/MelhorCarretelRocadeira';
+---
+
+<Layout
+  title="Melhor Carretel para Roçadeira: Guia e Top 6 Automáticos (2026) | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual o melhor carretel para roçadeira em 2026? Compare os 6 melhores automáticos (Stihl, Toyama, Vonder e Kawashima), entenda roscas M10 e M12 e escolha o ideal!"
+  canonicalUrl="https://mariahelenatorres.com/melhor-carretel-para-rocadeira"
+  ogImage="/images/rocadeiras/melhor-carretel-para-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorCarretelRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

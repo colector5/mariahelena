@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraBruddenEBoa } from '../components/rocadeiras/RocadeiraBruddenEBoa';
+---
+
+<Layout
+  title="Roçadeira Brudden é Boa? Análise Completa | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira Brudden é boa? Analisamos os modelos K-430 (42,7cc) e Multifuncional BMU-260 G2 (4 em 1), história no Grupo Jacto, durabilidade e assistência."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-brudden-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-brudden-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraBruddenEBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

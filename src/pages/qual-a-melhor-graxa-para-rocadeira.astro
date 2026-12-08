@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { QualAMelhorGraxaParaRocadeira } from '../components/rocadeiras/QualAMelhorGraxaParaRocadeira';
+---
+
+<Layout
+  title="Melhor Graxa para Roçadeira: Qual Usar na Ponteira e Transmissão | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual a melhor graxa para roçadeira? Compare as graxas de lítio Stihl e Husqvarna (80g) e aprenda como lubrificar a ponteira e a transmissão sem superaquecer."
+  canonicalUrl="https://mariahelenatorres.com/qual-a-melhor-graxa-para-rocadeira"
+  ogImage="/images/rocadeiras/qual-a-melhor-graxa-para-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <QualAMelhorGraxaParaRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

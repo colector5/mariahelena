@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraToyamaEBoa } from '../components/rocadeiras/RocadeiraToyamaEBoa';
+---
+
+<Layout
+  title="Roçadeira Toyama é Boa? Vale a Pena? Veja os Melhores Modelos | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira Toyama é boa? Descubra a diferença entre as linhas H, X e RT, veja a análise de 8 modelos (43cc a 63cc) + 3 alternativas e acerte na compra."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-toyama-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-toyama-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraToyamaEBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

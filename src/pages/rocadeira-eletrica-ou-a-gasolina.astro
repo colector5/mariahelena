@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraEletricaOuGasolina } from '../components/rocadeiras/RocadeiraEletricaOuGasolina';
+---
+
+<Layout
+  title="Roçadeira Elétrica ou a Gasolina: Qual Escolher? | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira elétrica ou a gasolina? Compare potência (Watts vs. cc), autonomia, custo de manutenção e veja a tabela por tamanho de terreno para acertar na compra."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-eletrica-ou-a-gasolina"
+  ogImage="/images/rocadeiras/rocadeira-eletrica-ou-a-gasolina-bancada.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraEletricaOuGasolina client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

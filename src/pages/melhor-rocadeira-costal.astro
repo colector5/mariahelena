@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorRocadeiraCostal } from '../components/rocadeiras/MelhorRocadeiraCostal';
+---
+
+<Layout
+  title="Melhor Roçadeira Costal: 4 Modelos Para Avaliar | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual a melhor roçadeira costal? Analisamos os 4 melhores modelos a gasolina (Husqvarna 541RB, Toyama TBC43BX, Vulcan VRC430 e Garthen) para barrancos e sítios."
+  canonicalUrl="https://mariahelenatorres.com/melhor-rocadeira-costal"
+  ogImage="/images/rocadeiras/melhor-rocadeira-costal.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorRocadeiraCostal client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

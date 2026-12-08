@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { QualAMelhorRocadeiraDaStihl } from '../components/rocadeiras/QualAMelhorRocadeiraDaStihl';
+---
+
+<Layout
+  title="Qual a Melhor Roçadeira da Stihl em 2026? Análise de Bancada | Arquitetura, Interiores, Reformas e Jardim"
+  description="Descubra qual a melhor roçadeira da Stihl comparando FS 55, FS 120, FS 161L, FS 221 e FSA 57 em potência, peso, motor 2-MIX e aplicação no campo."
+  canonicalUrl="https://mariahelenatorres.com/qual-a-melhor-rocadeira-da-stihl"
+  ogImage="/images/rocadeiras/qual-a-melhor-rocadeira-da-stihl.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <QualAMelhorRocadeiraDaStihl client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

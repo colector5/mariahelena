@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoLigarRocadeira } from '../components/rocadeiras/ComoLigarRocadeira';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Como Ligar Roçadeira a Gasolina (Motor Frio): Passo a Passo | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como ligar roçadeira a gasolina com motor frio sem afogar: quantas vezes apertar o primer, hora exata de abrir o afogador e tabela de partida a frio vs. quente."
+  canonicalUrl="https://mariahelenatorres.com/como-ligar-rocadeira"
+  ogImage="/images/rocadeiras/como-ligar-rocadeira-principal.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoLigarRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

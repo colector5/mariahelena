@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorLaminaRocadeira } from '../components/rocadeiras/MelhorLaminaRocadeira';
+import { ExitIntentPopuplaminadeorocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuplaminadeorocadeira';
+---
+
+<Layout
+  title="Melhor Lâmina e Disco para Roçadeira: Qual Escolher para Cada Tipo de Mato? | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual o melhor disco ou lâmina para roçadeira? Veja o guia prático de operador com os 5 melhores modelos, diferença entre facas e serras e como escolher!"
+  canonicalUrl="https://mariahelenatorres.com/lamina-para-rocadeira"
+  ogImage="/images/rocadeiras/lamina-para-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorLaminaRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

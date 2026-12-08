@@ -26,13 +26,18 @@
  *      • `decoracao-de-interiores` ➔ `src/components/decoracao-de-interiores/[Nome].tsx` ("Decoração de Interiores")
  *      • `reforma`                 ➔ `src/components/reforma/[Nome].tsx` ("Reforma")
  *    - Qual será a rota `.astro` do artigo?
- *      • Padrão Blog: `src/pages/blog/[slug].astro` (URL: `/blog/[slug]`)
- *      • Ou rota de categoria/migração 301: `src/pages/jardim/[slug].astro` ou `src/pages/ferramentas-para-casa/[slug].astro`
- *    - Confirmar registro do card em `src/data/articles.ts` e das ofertas em `src/data/products.ts`.
+ *      • Artigos já existentes no blog: `src/pages/blog/[slug].astro` (URL: `/blog/[slug]` — manter para não alterar URLs indexadas)
+ *      • Novos artigos copiados/migrados de casa, jardim e roçadeiras: `src/pages/[slug].astro` (URL raiz `/[slug]`, sem `/blog/`)
+ *    - Confirmar registro do card em `src/data/articles.ts` ou `src/data/articlesrocadeiras.ts`, e das ofertas em `src/data/products.ts` ou `src/data/productsrocadeira.ts`.
  *
  * ❓ 2. COMPONENTES DE CONVERSÃO DO ARTIGO:
- *    - Qual categoria passar para `<BunnerDoMeio categoria="..." />` (`src/components/BunnerDoMeio.tsx`)?
- *    - Incluir `<ExitIntentPopup client:idle />` (`src/components/ExitIntentPopup.tsx`) na página `.astro`?
+ *    - Qual Banner do Meio e Exit Intent Popup importar?
+ *      • Portal Geral: `src/components/BunnerDoMeio.tsx` (`categoria="..."`) + `src/components/ExitIntentPopup.tsx`
+ *      • Nicho Roçadeiras (`src/components/rocadeiras/`, mantidos inativos `IS_ACTIVE = false`):
+ *        - `BunnerDoMeiorocadeira.tsx` / `ExitIntentPopuprocadeira.tsx`
+ *        - `BunnerDoMeiofiodenylonpararocadeira.tsx` / `ExitIntentPopupfiodenylonpararocadeira.tsx`
+ *        - `BunnerDoMeiooleo2tempos.tsx` / `ExitIntentPopupoleo2tempos.tsx`
+ *        - `BunnerDoMeiolaminadeorocadeira.tsx` / `ExitIntentPopuplaminadeorocadeira.tsx`
  *
  * ❓ 3. PALAVRA-CHAVE PRINCIPAL, TÍTULO H1 E META DESCRIPTION:
  *    - Qual a palavra-chave foco de SEO? (ex.: "melhor parafusadeira para casa", "melhor roçadeira para jardim")

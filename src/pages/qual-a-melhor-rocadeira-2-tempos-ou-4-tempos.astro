@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { QualAMelhorRocadeira2TemposOu4Tempos } from '../components/rocadeiras/QualAMelhorRocadeira2TemposOu4Tempos';
+---
+
+<Layout
+  title="Qual a Melhor Roçadeira: 2 Tempos ou 4 Tempos? | Arquitetura, Interiores, Reformas e Jardim"
+  description="Dúvida entre roçadeira 2 tempos ou 4 tempos? Compare abastecimento, consumo de gasolina, operação em barrancos inclinados, custos de manutenção e escolha certo."
+  canonicalUrl="https://mariahelenatorres.com/qual-a-melhor-rocadeira-2-tempos-ou-4-tempos"
+  ogImage="/images/rocadeiras/qual-a-melhor-rocadeira-2-tempos-ou-4-tempos.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <QualAMelhorRocadeira2TemposOu4Tempos client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import { Blog } from '../components/Blog.tsx';
 import { ExitIntentPopup } from '../components/ExitIntentPopup.tsx';
-import { articles, categoryList } from '../data/articles';
 ---
 
 <Layout
@@ -13,39 +13,8 @@ import { articles, categoryList } from '../data/articles';
   <div class="page">
     <Header active="/blog" />
 
-    <section class="blog-header">
-      <span class="eyebrow">Acervo Completo • {articles.length} Guias Publicados</span>
-      <h1>Blog & Guias Práticos</h1>
-      <p class="subtitle">
-        Guias práticos, análises de ferramentas e inspirações sobre arquitetura, decoração de interiores, reformas e jardim
-      </p>
-
-      <nav class="cat-pills" aria-label="Filtrar por categoria">
-        <a href="/blog" class="pill active">Todos ({articles.length})</a>
-        {categoryList.map((cat) => (
-          <a href={cat.url} class="pill">{cat.name}</a>
-        ))}
-      </nav>
-    </section>
-
-    <section class="posts-grid">
-      {articles.map((post) => (
-        <article class="card">
-          <a href={post.url} class="card-img" aria-label={post.title}>
-            <img src={post.image} alt={post.title} width="800" height="533" loading="lazy" />
-          </a>
-          <div class="card-body">
-            <a href={`/${post.categorySlug}`} class="categoria">{post.category}</a>
-            <h2><a href={post.url}>{post.title}</a></h2>
-            <p class="resumo">{post.excerpt}</p>
-            <div class="card-footer">
-              <time datetime={post.isoDate} class="data">{post.date}</time>
-              <a href={post.url} class="read-more">Ler artigo →</a>
-            </div>
-          </div>
-        </article>
-      ))}
-    </section>
+    {/* client:load é importante aqui pois o Blog usa useState para paginação */}
+    <Blog client:load />
   </div>
   <ExitIntentPopup client:idle />
 </Layout>
@@ -57,189 +26,9 @@ import { articles, categoryList } from '../data/articles';
     padding: 90px 20px 80px;
   }
 
-  .blog-header {
-    margin: 28px 0 36px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #e7e1d8;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: #364D3E;
-    background: #eef2ef;
-    padding: 4px 11px;
-    border-radius: 3px;
-    margin-bottom: 10px;
-  }
-
-  .blog-header h1 {
-    margin: 0;
-    font-size: 34px;
-    font-weight: 400;
-    color: #333533;
-    letter-spacing: 1px;
-  }
-
-  .subtitle {
-    margin: 8px 0 22px;
-    font-size: 16px;
-    color: #6f6a64;
-  }
-
-  .cat-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .pill {
-    display: inline-block;
-    padding: 8px 16px;
-    font-size: 13.5px;
-    font-weight: 400;
-    letter-spacing: 0.4px;
-    color: #4f4a45;
-    background: #faf8f5;
-    border: 1px solid #dfd8ce;
-    border-radius: 3px;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
-  }
-
-  .pill:hover,
-  .pill.active {
-    background: #364D3E;
-    color: #ffffff;
-    border-color: #364D3E;
-  }
-
-  .posts-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    margin-bottom: 50px;
-  }
-
-  .card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid #e8e4de;
-    background: #ffffff;
-    border-radius: 4px;
-    transition: box-shadow 0.3s, transform 0.3s;
-    overflow: hidden;
-  }
-
-  .card:hover {
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
-    transform: translateY(-3px);
-  }
-
-  .card-img {
-    aspect-ratio: 16 / 10;
-    background: #f3f0eb;
-    display: block;
-    overflow: hidden;
-  }
-
-  .card-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
-
-  .card:hover .card-img img {
-    transform: scale(1.04);
-  }
-
-  .card-body {
-    padding: 20px 22px 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .categoria {
-    align-self: flex-start;
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: #364D3E;
-    background: #eef2ef;
-    padding: 3px 10px;
-    border-radius: 3px;
-    margin-bottom: 10px;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  .categoria:hover {
-    background: #364D3E;
-    color: #ffffff;
-  }
-
-  .card h2 {
-    margin: 0 0 10px;
-    font-size: 18.5px;
-    font-weight: 400;
-    color: #333533;
-    line-height: 1.35;
-  }
-
-  .card h2 a:hover {
-    color: #364D3E;
-  }
-
-  .resumo {
-    margin: 0 0 16px;
-    font-size: 14.5px;
-    line-height: 1.58;
-    color: #6f6a64;
-    flex: 1;
-  }
-
-  .card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 12px;
-    border-top: 1px solid #f1ede6;
-  }
-
-  .data {
-    font-size: 12.5px;
-    color: #9c958b;
-  }
-
-  .read-more {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: #364D3E;
-  }
-
-  .read-more:hover {
-    color: #B86B4B;
-  }
-
   @media (max-width: 1000px) {
     .page {
       padding: 30px 16px 60px;
-    }
-
-    .posts-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .posts-grid {
-      grid-template-columns: 1fr;
     }
   }
 </style>

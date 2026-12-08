@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoTirarEColocarCarretelRocadeira } from '../components/rocadeiras/ComoTirarEColocarCarretelRocadeira';
+import { ExitIntentPopupfiodenylonpararocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopupfiodenylonpararocadeira';
+---
+
+<Layout
+  title="Como Tirar e Colocar o Carretel da Roçadeira: Passo a Passo | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como tirar e colocar o carretel da roçadeira sem estragar a rosca esquerda, como destravar cabeçote emperrado e conferir a arruela de encosto no eixo."
+  canonicalUrl="https://mariahelenatorres.com/como-tirar-e-colocar-o-carretel-da-rocadeira"
+  ogImage="/images/rocadeiras/como-tirar-e-colocar-o-carretel-da-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoTirarEColocarCarretelRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

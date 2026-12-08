@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraNakasakiEBoa } from '../components/rocadeiras/RocadeiraNakasakiEBoa';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Roçadeira Nakasaki é Boa? [Review de 3 Modelos em 2026] | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira Nakasaki é boa mesmo? Analisamos potência real, durabilidade e custo-benefício dos modelos 65cc, 75cc e Costal para chácaras e sítios em 2026!"
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-nakasaki-e-boa"
+  ogImage="/images/rocadeiras/Roçadeira Gasolina Profissional Nakasaki 2t 75cc Com Trimmer.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraNakasakiEBoa client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoGuardarRocadeiraAGasolina } from '../components/rocadeiras/ComoGuardarRocadeiraAGasolina';
+---
+
+<Layout
+  title="Como Guardar Roçadeira a Gasolina: Posição Certa e Cuidados no Galpão | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como guardar roçadeira a gasolina sem entupir o carburador: por que deixar o motor para cima, drenagem do tanque, limpeza das aletas e lubrificação."
+  canonicalUrl="https://mariahelenatorres.com/como-guardar-rocadeira-a-gasolina"
+  ogImage="/images/rocadeiras/como-guardar-rocadeira-a-gasolina.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoGuardarRocadeiraAGasolina client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

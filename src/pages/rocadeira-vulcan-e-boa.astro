@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraVulcanEBoa } from '../components/rocadeiras/RocadeiraVulcanEBoa';
+---
+
+<Layout
+  title="Roçadeira Vulcan é Boa? Vale a Pena? Veja os Melhores Modelos | Arquitetura, Interiores, Reformas e Jardim"
+  description="A roçadeira Vulcan é realmente boa? Analisamos os modelos VR430S, VR520H e VR620H, reputação no Reclame Aqui e 3 alternativas para o seu terreno."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-vulcan-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-vulcan-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraVulcanEBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

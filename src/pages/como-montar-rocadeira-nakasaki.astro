@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoMontarRocadeiraNakasaki } from '../components/rocadeiras/ComoMontarRocadeiraNakasaki';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Como Montar Roçadeira Nakasaki: Guia Prático da Haste e Motor | Arquitetura, Interiores, Reformas e Jardim"
+  description="Como montar roçadeira Nakasaki 63cc, 65cc e 75cc na ordem certa de bancada: lado do tubo bipartido, aperto da embreagem em X, guidão, saia e ponteira."
+  canonicalUrl="https://mariahelenatorres.com/como-montar-rocadeira-nakasaki"
+  ogImage="/images/rocadeiras/como-montar-rocadeira-nakasaki.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoMontarRocadeiraNakasaki client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

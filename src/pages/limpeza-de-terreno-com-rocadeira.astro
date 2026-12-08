@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { LimpezaTerrenoComRocadeira } from '../components/rocadeiras/LimpezaTerrenoComRocadeira';
+---
+
+<Layout
+  title="Limpeza de Terreno com Roçadeira: Passo a Passo Seguro | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como fazer a limpeza de terreno com roçadeira e como limpar quintal com muito mato passo a passo: escolha entre nylon e lâmina, corte em 2 alturas e EPIs."
+  canonicalUrl="https://mariahelenatorres.com/limpeza-de-terreno-com-rocadeira"
+  ogImage="/images/rocadeiras/limpeza-de-terreno-com-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <LimpezaTerrenoComRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

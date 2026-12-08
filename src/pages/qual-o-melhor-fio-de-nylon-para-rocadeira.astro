@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorFioNylon } from '../components/rocadeiras/MelhorFioNylon';
+import { ExitIntentPopupfiodenylonpararocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopupfiodenylonpararocadeira';
+---
+
+<Layout
+  title="Qual o Melhor Fio de Nylon para Roçadeiras? Top 6 em 2026 | Arquitetura, Interiores, Reformas e Jardim"
+  description="Cansado de fios que arrebentam toda hora? Descubra qual o melhor fio de nylon para roçadeira em 2026 com dicas práticas de operador para render mais no corte!"
+  canonicalUrl="https://mariahelenatorres.com/qual-o-melhor-fio-de-nylon-para-rocadeira"
+  ogImage="/images/rocadeiras/qual o melhor fio de nylon para rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorFioNylon client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraBrancoEBoa } from '../components/rocadeiras/RocadeiraBrancoEBoa';
+---
+
+<Layout
+  title="Roçadeira Branco é Boa? BR 52 A vs. BR 52 C na Prática | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira Branco é boa? Comparamos a BR 52 A (carburador Walbro, haste inteiriça) vs. BR 52 C (haste bipartida), pós-venda no Reclame Aqui e 800+ assistências."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-branco-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-branco-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraBrancoEBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

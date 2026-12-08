@@ -3,6 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import { ExitIntentPopup } from '../components/ExitIntentPopup.tsx';
 import { articles } from '../data/articles';
+import { articles as rocadeiraArticles } from '../data/articlesrocadeiras';
+
+const allArticles = [
+  ...articles,
+  ...rocadeiraArticles.map((item) => ({
+    ...item,
+    category: 'Jardim & Ferramentas',
+    categorySlug: 'jardim',
+    date: 'Guia Técnico',
+  })),
+];
 ---
 
 <Layout
@@ -28,7 +39,7 @@ import { articles } from '../data/articles';
           type="search"
           id="page-search-input"
           name="q"
-          placeholder="Digite outro termo (ex.: reforma, plantas, iluminação, ferramentas)..."
+          placeholder="Digite outro termo (ex.: reforma, plantas, roçadeira, ferramentas)..."
           aria-label="Pesquisar artigos"
         />
         <button type="submit">Pesquisar</button>
@@ -41,7 +52,7 @@ import { articles } from '../data/articles';
       <div id="no-results" class="no-results" hidden>
         <h2>Nenhum artigo encontrado para essa busca.</h2>
         <p>
-          Tente pesquisar por termos como <strong>reforma</strong>, <strong>iluminação</strong>, <strong>jardim vertical</strong>, <strong>gramado</strong> ou <strong>ferramentas</strong>.
+          Tente pesquisar por termos como <strong>reforma</strong>, <strong>iluminação</strong>, <strong>jardim vertical</strong>, <strong>roçadeira</strong> ou <strong>ferramentas</strong>.
         </p>
         <div class="no-results-links">
           <a href="/blog" class="btn-primary">Explorar Todos os Artigos</a>
@@ -53,7 +64,7 @@ import { articles } from '../data/articles';
   <ExitIntentPopup client:idle />
 </Layout>
 
-<script define:vars={{ articles }}>
+<script define:vars={{ allArticles }}>
   function normalize(str) {
     return (str || '')
       .toLowerCase()
@@ -77,10 +88,10 @@ import { articles } from '../data/articles';
   const searchWords = normalizedQuery.split(/\s+/).filter((w) => w.length > 0);
   const filtered =
     searchWords.length === 0
-      ? articles
-      : articles.filter((article) => {
+      ? allArticles
+      : allArticles.filter((article) => {
           const textToSearch = normalize(
-            `${article.title} ${article.excerpt} ${article.category}`
+            `${article.title} ${article.excerpt} ${article.category || ''}`
           );
           return searchWords.every((word) => textToSearch.includes(word));
         });
@@ -93,14 +104,14 @@ import { articles } from '../data/articles';
         (item) => `
         <article class="sr-card">
           <a href="${item.url}" class="sr-card-img" aria-label="${item.title}">
-            <img src="${item.image}" alt="${item.title}" width="800" height="533" loading="lazy" />
+            <img src="${item.image}" alt="${item.title}" width="800" height="533" loading="lazy" onerror="this.onerror=null;this.src='/images/home.webp';" />
           </a>
           <div class="sr-card-body">
-            <a href="/${item.categorySlug}" class="sr-categoria">${item.category}</a>
+            <a href="/${item.categorySlug || 'jardim'}" class="sr-categoria">${item.category || 'Jardim & Ferramentas'}</a>
             <h2><a href="${item.url}">${item.title}</a></h2>
             <p class="sr-resumo">${item.excerpt}</p>
             <div class="sr-card-footer">
-              <span class="sr-data">${item.date}</span>
+              <span class="sr-data">${item.date || 'Guia Técnico'}</span>
               <a href="${item.url}" class="sr-read-more">Ler artigo →</a>
             </div>
           </div>

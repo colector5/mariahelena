@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { QualAMelhorCilindradaParaRocadeira } from '../components/rocadeiras/QualAMelhorCilindradaParaRocadeira';
+---
+
+<Layout
+  title="Qual a Melhor Cilindrada para Roçadeira? (33cc, 43cc ou 52cc) | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual a melhor cilindrada para roçadeira? Compare torque, peso e consumo por hora entre motores de 33cc, 43cc e 52cc e saiba qual escolher para o seu terreno."
+  canonicalUrl="https://mariahelenatorres.com/qual-a-melhor-cilindrada-para-rocadeira"
+  ogImage="/images/rocadeiras/qual-a-melhor-cilindrada-para-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <QualAMelhorCilindradaParaRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

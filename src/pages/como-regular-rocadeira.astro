@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoRegularRocadeira } from '../components/rocadeiras/ComoRegularRocadeira';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Roçadeira Falhando? Como Regular o Carburador (L, H e LA) | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira engasgando ou morrendo na lenta? Veja como regular as agulhas L, H e LA do carburador passo a passo com tabela de voltas para Stihl, Husqvarna, Toyama e Nakasaki."
+  canonicalUrl="https://mariahelenatorres.com/como-regular-rocadeira"
+  ogImage="/images/rocadeiras/1/como regular roçadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoRegularRocadeira client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

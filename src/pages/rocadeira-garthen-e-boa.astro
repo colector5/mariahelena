@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraGarthenEBoa } from '../components/rocadeiras/RocadeiraGarthenEBoa';
+---
+
+<Layout
+  title="Roçadeira Garthen é Boa? Análise da CG-450, CG-550, GRE-2000 e Costal | Arquitetura, Interiores, Reformas e Jardim"
+  description="Roçadeira Garthen é boa? Comparamos CG-450 (42,7cc) vs. CG-550 (51,7cc), elétrica GRE-2000 e costal RC-4500, peças do Grupo GMEG e reclamações reais."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-garthen-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-garthen-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraGarthenEBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraToyamaTbc63EBoa } from '../components/rocadeiras/RocadeiraToyamaTbc63EBoa';
+---
+
+<Layout
+  title="Toyama TBC63 é Boa Mesmo? Veja se Vale a Pena em 2026 | Arquitetura, Interiores, Reformas e Jardim"
+  description="A roçadeira Toyama TBC63 é boa? Analisamos o motor de 63,3cc e 3,5 HP, ficha técnica, prós e contras e o comparativo TBC63 vs TBC52X para mato pesado."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-toyama-tbc63-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-toyama-tbc63-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraToyamaTbc63EBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

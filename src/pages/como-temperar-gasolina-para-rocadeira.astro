@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoTemperarGasolinaParaRocadeira } from '../components/rocadeiras/ComoTemperarGasolinaParaRocadeira';
+---
+
+<Layout
+  title="Como Temperar a Gasolina da Roçadeira: Mistura 2T e Proporções | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como temperar gasolina para roçadeira com precisão. Veja a tabela de mistura de óleo 2T (25:1 e 50:1) em ml e evite fundir ou carbonizar o motor."
+  canonicalUrl="https://mariahelenatorres.com/como-temperar-gasolina-para-rocadeira"
+  ogImage="/images/rocadeiras/como-temperar-gasolina-para-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoTemperarGasolinaParaRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

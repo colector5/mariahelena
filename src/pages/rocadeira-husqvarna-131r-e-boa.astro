@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraHusqvarna131rEBoa } from '../components/rocadeiras/RocadeiraHusqvarna131rEBoa';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Roçadeira Husqvarna 131R é boa em 2026 — Análise Completa | Arquitetura, Interiores, Reformas e Jardim"
+  description="A Roçadeira Husqvarna 131R é boa em 2026? Veja a análise mecânica completa de motor, consumo, ficha técnica, prós e contras antes de comprar!"
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-husqvarna-131r-e-boa"
+  ogImage="/images/rocadeiras/roçadeira husqvarna 131r é boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraHusqvarna131rEBoa client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

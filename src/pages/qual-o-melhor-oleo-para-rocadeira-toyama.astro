@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorOleoRocadeiraToyama } from '../components/rocadeiras/MelhorOleoRocadeiraToyama';
+---
+
+<Layout
+  title="Qual o Melhor Óleo para Roçadeira Toyama? Top 4 Opções (2T e 4T) | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual o melhor óleo para roçadeira Toyama (2T e 4T)? Confira as 4 melhores opções, a proporção exata da mistura (50:1 e 25:1) e evite fundir o motor!"
+  canonicalUrl="https://mariahelenatorres.com/qual-o-melhor-oleo-para-rocadeira-toyama"
+  ogImage="/images/rocadeiras/qual-o-melhor-oleo-para-rocadeira-toyama.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorOleoRocadeiraToyama client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoUsarRocadeiraComFioDeNylon } from '../components/rocadeiras/ComoUsarRocadeiraComFioDeNylon';
+---
+
+<Layout
+  title="Como Usar Roçadeira com Fio de Nylon: Técnica e Ajuste | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como usar roçadeira com fio de nylon sem arrebentar o fio: ajuste do cinto, medida certa na saia, técnica da ponta e controle de aceleração."
+  canonicalUrl="https://mariahelenatorres.com/como-usar-rocadeira-com-fio-de-nylon"
+  ogImage="/images/rocadeiras/como-usar-rocadeira-com-fio-de-nylon.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoUsarRocadeiraComFioDeNylon client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

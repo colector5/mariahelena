@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { RocadeiraToyamaRt52lEBoa } from '../components/rocadeiras/RocadeiraToyamaRt52lEBoa';
+---
+
+<Layout
+  title="Roçadeira Toyama RT52L é Boa? Análise e Vale a Pena (2026) | Arquitetura, Interiores, Reformas e Jardim"
+  description="A roçadeira Toyama RT52L é boa? Analisamos o motor de 51,7cc e 2 HP, ficha técnica do manual, manutenção e custo-benefício para decidir se vale o investimento."
+  canonicalUrl="https://mariahelenatorres.com/rocadeira-toyama-rt52l-e-boa"
+  ogImage="/images/rocadeiras/rocadeira-toyama-rt52l-e-boa.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <RocadeiraToyamaRt52lEBoa client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { MelhorOleo2Tempos } from '../components/rocadeiras/MelhorOleo2Tempos';
+import { ExitIntentPopupoleo2tempos as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopupoleo2tempos';
+---
+
+<Layout
+  title="Qual o Melhor Óleo 2 Tempos para Roçadeira? Top 4 e Medida (2026) | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual o melhor óleo 2 tempos para roçadeira em 2026? Veja o Top 4 (Stihl, Husqvarna, Castrol e Lubrax) e a tabela exata de mistura por litro para não fundir o motor!"
+  canonicalUrl="https://mariahelenatorres.com/qual-o-melhor-oleo-2-tempos-para-rocadeira"
+  ogImage="/images/rocadeiras/qual-o-melhor-oleo-2-tempos-para-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <MelhorOleo2Tempos client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

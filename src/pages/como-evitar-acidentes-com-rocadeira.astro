@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoEvitarAcidentesComRocadeira } from '../components/rocadeiras/ComoEvitarAcidentesComRocadeira';
+---
+
+<Layout
+  title="Como Evitar Acidentes com Roçadeira: Guia Completo de Segurança | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como evitar acidentes com roçadeira com nosso protocolo de segurança: checklist de 6 passos pré-uso, EPIs obrigatórios, raio de 15m e postura."
+  canonicalUrl="https://mariahelenatorres.com/como-evitar-acidentes-com-rocadeira"
+  ogImage="/images/rocadeiras/como-evitar-acidentes-com-rocadeira.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoEvitarAcidentesComRocadeira client:idle />
+  </main>
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>
