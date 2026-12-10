@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { QualAMelhorRocadeiraDaHusqvarna } from '../components/rocadeiras/QualAMelhorRocadeiraDaHusqvarna';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Qual a Melhor Roçadeira da Husqvarna em 2026? 3 Modelos por Uso | Arquitetura, Interiores, Reformas e Jardim"
+  description="Qual a melhor roçadeira da Husqvarna para o seu terreno? Compare 131R, 236R, 143RII, 545RX, 321C/321R e 325iR por potência, peso, consumo e aplicação."
+  canonicalUrl="https://mariahelenatorres.com/qual-a-melhor-rocadeira-da-husqvarna"
+  ogImage="/images/rocadeiras/qual-a-melhor-rocadeira-da-husqvarna.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <QualAMelhorRocadeiraDaHusqvarna client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

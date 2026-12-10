@@ -428,7 +428,11 @@ const faqData: { question: string; answer: React.ReactNode[] }[] = [
     answer: [
       "A FS 120 traz motor de 30,8 cm³ (1,8 CV) pesando 6,3 kg com foco em excelente mobilidade rural e encaixe de lâmina padrão de 25,4 mm.",
       <>
-        Já a FS 161L sobe para 37,7 cm³ com eixo rígido reforçado e foco em versatilidade pesada (lembrando sempre de conferir{' '}
+        Já a{' '}
+        <a href="/rocadeira-stihl-fs-161-e-boa" className="text-[#166534] font-semibold hover:underline">
+          FS 161L
+        </a>{' '}
+        sobe para o patamar profissional com eixo rígido reforçado e foco em versatilidade pesada (lembrando sempre de conferir{' '}
         <a href="/qual-o-furo-da-lamina-da-rocadeira-stihl-220" className="text-[#166534] font-semibold hover:underline">
           o padrão de furo da lâmina na linha Stihl
         </a>{' '}
@@ -1062,7 +1066,11 @@ export const QualAMelhorRocadeiraDaStihl: React.FC = () => {
                 Desconfie imediatamente de ofertas muito abaixo da tabela de mercado em sites sem procedência verificada.
               </p>
               <p className="text-gray-700 leading-relaxed text-base">
-                Exija sempre nota fiscal original e confira se o número de série gravado na carcaça do motor bate com o código impresso na caixa e no manual.
+                Exija sempre nota fiscal original e confira{' '}
+                <a href="/como-saber-se-a-rocadeira-stihl-e-original" className="text-[#166534] font-semibold hover:underline">
+                  como saber se a roçadeira STIHL é original pelo número de série
+                </a>{' '}
+                gravado na carcaça do motor em relação ao código impresso na caixa e no manual.
               </p>
               <p className="text-gray-700 leading-relaxed text-base">
                 Acabamento plástico com rebarbas, adesivos desalinhados e ausência de Entrega Técnica são sinais claros de réplica.

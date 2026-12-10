@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoSaberRocadeiraStihlEOriginal } from '../components/rocadeiras/ComoSaberRocadeiraStihlEOriginal';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Como Saber se a Roçadeira STIHL é Original: 5 Verificações | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como saber se a roçadeira STIHL é original: número de série gravado, parafusos Torx, Entrega Técnica, nota fiscal e riscos de réplicas."
+  canonicalUrl="https://mariahelenatorres.com/como-saber-se-a-rocadeira-stihl-e-original"
+  ogImage="/images/rocadeiras/como-saber-se-a-rocadeira-stihl-e-original.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoSaberRocadeiraStihlEOriginal client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

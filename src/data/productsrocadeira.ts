@@ -325,8 +325,14 @@ export const products: Record<string, Product> = {
   },
   "rocadeira-stihl-fs-160": {
     name: "Roçadeira Gasolina Fs 161l Faca 3 Pontas Stihl",
-    link: "https://meli.la/1Nr4hvf",
+    link: "https://meli.la/1AVMNiJ",
     image: "Roçadeira Gasolina Fs 161l Faca 3 Pontas Stihl.webp"
+  },
+  "rocadeira-stihl-fs-161": {
+    name: "Roçadeira Gasolina STIHL FS 161L com Faca 3 Pontas",
+    link: "https://meli.la/1AVMNiJ",
+    image: "Roçadeira Gasolina Fs 161l Faca 3 Pontas Stihl.webp",
+    badge: "Motor 2-MIX Profissional"
   },
   "rocadeira-stihl-fs-55": {
     name: "Roçadeira Stihl FS 55",
@@ -1208,6 +1214,38 @@ export const products: Record<string, Product> = {
     name: "Roçadeira 51,7cc 1.9hp CG-550 Garthen",
     link: "https://meli.la/1VE2Ut4",
     image: "Roçadeira 51,7cc 1.9hp CG-550 Garthen.webp"
+  },
+
+  // --- Linha Roçadeiras Husqvarna (236R e 143RII) ---
+  "rocadeira-husqvarna-236r": {
+    name: "Roçadeira Husqvarna 236R",
+    link: "https://meli.la/2nobP5y",
+    image: "Roçadeira Husqvarna 236R.webp"
+  },
+  "Roçadeira Husqvarna 236R": {
+    name: "Roçadeira Husqvarna 236R",
+    link: "https://meli.la/2nobP5y",
+    image: "Roçadeira Husqvarna 236R.webp"
+  },
+  "husqvarna-236r": {
+    name: "Roçadeira Husqvarna 236R",
+    link: "https://meli.la/2nobP5y",
+    image: "Roçadeira Husqvarna 236R.webp"
+  },
+  "rocadeira-husqvarna-143rii": {
+    name: "Roçadeira Husqvarna 143RII 41,5CC 1.5kW",
+    link: "https://meli.la/1dXezdN",
+    image: "Roçadeira Husqvarna 143RII 41,5CC 1.5kW.webp"
+  },
+  "Roçadeira Husqvarna 143RII 41,5CC 1.5kW": {
+    name: "Roçadeira Husqvarna 143RII 41,5CC 1.5kW",
+    link: "https://meli.la/1dXezdN",
+    image: "Roçadeira Husqvarna 143RII 41,5CC 1.5kW.webp"
+  },
+  "husqvarna-143rii": {
+    name: "Roçadeira Husqvarna 143RII 41,5CC 1.5kW",
+    link: "https://meli.la/1dXezdN",
+    image: "Roçadeira Husqvarna 143RII 41,5CC 1.5kW.webp"
   }
 };
 

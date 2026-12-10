@@ -64,6 +64,9 @@ export const GET: APIRoute = () => {
     { loc: `${SITE}/qual-a-melhor-rocadeira-da-stihl`, lastmod: '2026-12-08', changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/como-usar-rocadeira-com-fio-de-nylon`, lastmod: '2026-12-08', changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/rocadeira-stihl-fs-120-e-boa`, lastmod: '2026-12-08', changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE}/rocadeira-stihl-fs-161-e-boa`, lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE}/como-limpar-o-filtro-da-rocadeira-stihl`, lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE}/como-saber-se-a-rocadeira-stihl-e-original`, lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE}/contato`, lastmod: '2026-12-01', changefreq: 'monthly', priority: '0.6' },
     {
       loc: `${SITE}/politica-de-privacidade`,

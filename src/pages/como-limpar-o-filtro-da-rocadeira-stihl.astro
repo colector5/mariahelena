@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { ComoLimparFiltroRocadeiraStihl } from '../components/rocadeiras/ComoLimparFiltroRocadeiraStihl';
+import { ExitIntentPopuprocadeira as ExitIntentPopup } from '../components/rocadeiras/ExitIntentPopuprocadeira';
+---
+
+<Layout
+  title="Como Limpar o Filtro da Roçadeira STIHL: Guia Completo de Bancada | Arquitetura, Interiores, Reformas e Jardim"
+  description="Aprenda como limpar o filtro da roçadeira STIHL (espuma, tecido e papel) em 5 etapas seguras sem deixar poeira entrar no carburador."
+  canonicalUrl="https://mariahelenatorres.com/como-limpar-o-filtro-da-rocadeira-stihl"
+  ogImage="/images/rocadeiras/manutencao-preventiva-rocadeira-stihl-fs-120.webp"
+>
+  <div class="page-header">
+    <Header active="/blog" />
+  </div>
+  <main>
+    <ComoLimparFiltroRocadeiraStihl client:idle />
+  </main>
+  <ExitIntentPopup client:idle />
+</Layout>
+
+<style>
+  .page-header {
+    max-width: 1272px;
+    margin: 0 auto;
+    padding: 90px 20px 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .page-header {
+      padding: 30px 16px 20px;
+    }
+  }
+</style>

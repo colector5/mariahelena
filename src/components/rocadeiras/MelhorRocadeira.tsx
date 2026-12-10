@@ -1278,7 +1278,11 @@ export const MelhorRocadeira: React.FC = () => {
                   Uma máquina barata sem peças no mercado vira sucata no primeiro reparo de carburador ou troca de bobina.
                 </p>
                 <p>
-                  Priorize marcas com rede de assistência técnica e distribuição consolidada de peças no Brasil — como Stihl, Husqvarna, Honda e Toyama.
+                  Priorize marcas com rede de assistência técnica e distribuição consolidada de peças no Brasil — como Stihl,{' '}
+                  <a href="/qual-a-melhor-rocadeira-da-husqvarna" className="text-[#166534] font-semibold hover:underline">
+                    Husqvarna
+                  </a>
+                  , Honda e Toyama.
                 </p>
                 <p>
                   Verifique também se você prefere a simplicidade mecânica e o giro explosivo do motor 2 tempos (que exige mistura rigorosa de gasolina e óleo) ou a praticidade e economia do motor 4 tempos (abastecido com gasolina pura).

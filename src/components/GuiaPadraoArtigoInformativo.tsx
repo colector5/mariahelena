@@ -60,12 +60,21 @@
  *    - Fundos Neutros Quentes: `#ffffff` (página), `#faf8f5` e `#f6f4f0` (cards, tabelas e checklists),
  *      bordas `#e7e1d8` e texto principal `#4a4642` / títulos `#333533`.
  *
- * 2. PROFUNDIDADE EDITORIAL (1.200+ PALAVRAS) E ZERO APELO COMERCIAL EM GUIAS INFORMATIVOS:
- *    - Artigos informacionais/tutoriais NÃO devem usar links externos de afiliado — foque 100%
- *      em autoridade editorial, tabelas de medidas/referência rápida, passo a passo detalhado,
- *      quadro "O que Evitar vs. Boas Práticas" e links internos naturais entre artigos do portal.
+ * 2. TEXTO CORRIDO LIMPO, QUEBRA A CADA PONTO FINAL E ZERO APELO COMERCIAL:
+ *    - QUEBRA DE PARÁGRAFO: A cada ponto final (`.`), DEVE haver uma quebra de parágrafo (`<p>...</p>`) com 1 a 3 linhas no máximo.
+ *    - ZERO NEGRITO NO TEXTO CORRIDO: NUNCA use `<strong>` ou `<b>` no meio dos parágrafos de texto corrido (negrito apenas em títulos, cabeçalhos de tabela, botões e rótulos).
+ *    - ESPAÇAMENTO VISÍVEL: Use `mb-4` / `mb-5` ou `space-y-4` / `space-y-5` com `leading-relaxed`; NUNCA use `m-0` em parágrafos corridos.
+ *    - PROFUNDIDADE (1.200+ PALAVRAS) E ZERO AFILIADOS: Artigos informativos/tutoriais NÃO devem usar links externos de afiliado — foque em autoridade editorial, tabelas práticas, passo a passo, boas práticas e links internos.
  *
- * 3. ANATOMIA RECOMENDADA DO ARTIGO INFORMATIVO:
+ * 3. REDAÇÃO HUMANA, ANTI-REDUNDÂNCIA, H1 ÚNICO E LINKAGEM INTERNA (ZERO 404):
+ *    - INTRODUÇÃO DIRETA: Sem clichês de IA ("pode gerar frustração", "no mundo atual", "preparamos este guia"). Vá direto à causa ou solução na primeira frase.
+ *    - REESCRITA SEM REDUNDÂNCIA: Ao adaptar rascunhos, elimine repetições e redundâncias mantendo todas as informações técnicas úteis.
+ *    - H1 E TITLE ÚNICOS: Reescreva o H1 do rascunho mantendo a palavra-chave principal; ano atual apenas no `<h1>`/`<title>` quando necessário (nunca no `excerpt` ou corpo do texto).
+ *    - ZERO DUPLICAÇÃO DE PASSOS: Faça UM passo a passo claro e use tabela enxuta para diferenças por marca/modelo; nunca incorpore `<video>` ou iframes do YouTube.
+ *    - IMAGENS `.WEBP` E ACESSIBILIDADE: Hero com `fetchPriority="high"`, imagens abaixo com `loading="lazy"` e `width={800} height={533}` explícitos; avatar no topo `32x32` com `alt="" aria-hidden="true"` ao lado do nome textual.
+ *    - LINKAGEM INTERNA (PASSO A + PASSO B): Valide URLs reais em `articles.ts` / `articlesrocadeiras.ts` e `src/pages/` (zero 404). Adicione 2 a 5 links saindo do novo tutorial e 1 a 2 links em artigos existentes apontando para ele (sem alterar a Home).
+ *
+ * 4. ANATOMIA RECOMENDADA DO ARTIGO INFORMATIVO:
  *    1) Header editorial limpo com link da Categoria, H1, Autor e Data.
  *    2) Imagem principal `.webp` (`width={800} height={533}`, `fetchPriority="high"`).
  *    3) Introdução direta com parágrafo de abertura destacado (`border-l-4 border-[#364D3E]`).

@@ -868,9 +868,13 @@ export const RocadeiraStihlFs120EBoa: React.FC = () => {
                     <td className="p-3.5 sm:p-4 font-semibold text-[#166534]">Chácaras, sítios e mato alto com agilidade</td>
                   </tr>
                   <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-gray-900">FS 161L</td>
-                    <td className="p-3.5 sm:p-4 text-gray-700">37,7 cm³ / 1,48 HP</td>
-                    <td className="p-3.5 sm:p-4 text-gray-700">480 mL</td>
+                    <td className="p-3.5 sm:p-4 font-bold text-gray-900">
+                      <a href="/rocadeira-stihl-fs-161-e-boa" className="text-[#166534] hover:underline">
+                        FS 161L
+                      </a>
+                    </td>
+                    <td className="p-3.5 sm:p-4 text-gray-700">36,3 cm³ / 2,0 CV (2-MIX)</td>
+                    <td className="p-3.5 sm:p-4 text-gray-700">750 mL</td>
                     <td className="p-3.5 sm:p-4 text-gray-700">Uso intermediário intenso com faca de 3 pontas</td>
                   </tr>
                   <tr>

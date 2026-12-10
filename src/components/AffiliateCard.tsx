@@ -48,9 +48,17 @@ interface Props {
   id?: ProductId;
   productId?: ProductId;
   compact?: boolean;
+  description?: string;
+  badgeLabel?: string;
 }
 
-export const AffiliateCard: React.FC<Props> = ({ id, productId, compact = false }) => {
+export const AffiliateCard: React.FC<Props> = ({
+  id,
+  productId,
+  compact = false,
+  description,
+  badgeLabel,
+}) => {
   const targetId = id || productId;
   const portalProduct: Product | undefined = targetId
     ? (products as Record<string, Product>)[targetId]
@@ -71,25 +79,41 @@ export const AffiliateCard: React.FC<Props> = ({ id, productId, compact = false 
       : `${imageDir}/${product.image}`
     : undefined;
 
-  // Versão Compacta (para grades complementares e barras laterais)
+  // Versão Compacta (para grades complementares Cross-Sell e barras laterais)
   if (compact) {
+    const badgeText = badgeLabel || product.badge || 'Complemento';
     return (
-      <div className="flex flex-col justify-between p-5 bg-[#faf8f5] border border-[#e7e1d8] border-t-[3px] border-t-[#364D3E] rounded-[4px] transition-shadow hover:shadow-md h-full">
+      <div className="flex flex-col justify-between p-5 bg-white border border-[#e7e1d8] border-t-[3px] border-t-[#364D3E] rounded-[4px] transition-shadow hover:shadow-md h-full">
         <div>
-          {product.badge && (
-            <span className="inline-block text-[11px] font-medium uppercase tracking-[1.4px] text-[#364D3E] bg-[#eef2ef] px-2.5 py-0.5 rounded-[3px] mb-3">
-              {product.badge}
-            </span>
+          <span className="inline-block text-[11px] font-medium uppercase tracking-[1.4px] text-[#364D3E] bg-[#eef2ef] border border-[#cfdcd3] px-2.5 py-0.5 rounded-[3px] mb-3">
+            {badgeText}
+          </span>
+          {imgSrc && (
+            <div className="h-40 w-full flex items-center justify-center p-3 mb-4 bg-[#faf8f5] rounded-[4px] border border-[#e7e1d8] overflow-hidden">
+              <img
+                src={imgSrc}
+                alt={product.name}
+                width={160}
+                height={160}
+                loading="lazy"
+                className="max-h-full max-w-full object-contain mix-blend-multiply"
+              />
+            </div>
           )}
-          <h3 className="text-[15.5px] font-medium text-[#333533] leading-snug mb-4">
+          <h4 className="text-[15.5px] font-medium text-[#333533] leading-snug mb-2">
             {product.name}
-          </h3>
+          </h4>
+          {description && (
+            <p className="text-sm text-[#66615b] leading-relaxed mb-4">
+              {description}
+            </p>
+          )}
         </div>
         <a
           href={product.link}
           target="_blank"
           rel="noopener noreferrer sponsored nofollow"
-          className="no-editorial-link w-full bg-[#364D3E] hover:bg-[#293c30] text-white text-xs font-medium tracking-[1px] py-2.5 px-4 rounded-[3px] transition-colors text-center flex items-center justify-center gap-2 uppercase"
+          className="no-editorial-link w-full bg-[#364D3E] hover:bg-[#293c30] text-white text-xs font-medium tracking-[1px] py-2.5 px-4 rounded-[3px] transition-colors text-center flex items-center justify-center gap-2 uppercase mt-2"
         >
           <span>VER PREÇO</span>
           <ExternalArrowIcon size={14} />

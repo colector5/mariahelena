@@ -275,6 +275,30 @@ export const articles: Article[] = [
     url: "/rocadeira-stihl-fs-120-e-boa",
     image: "/images/rocadeiras/rocadeira-stihl-fs-120-e-boa.webp",
     excerpt: "A roçadeira STIHL FS 120 é boa para sítios e mato alto? Analisamos o motor 30,8 cm³, tanque de 640 mL, peso, ergonomia, prós e contras na bancada."
+  },
+  {
+    title: "Roçadeira STIHL FS 161 é Boa Mesmo? Análise de Bancada, Potência e Veredito (2026)",
+    url: "/rocadeira-stihl-fs-161-e-boa",
+    image: "/images/rocadeiras/rocadeira-stihl-fs-161-e-boa.webp",
+    excerpt: "A roçadeira STIHL FS 161 é boa mesmo? Avaliamos o motor 2-MIX de 36,3 cm³, conforto, economia de combustível, manutenção e faixa de preço."
+  },
+  {
+    title: "Como Limpar o Filtro da Roçadeira STIHL Sem Sujar o Motor: Passo a Passo de Bancada",
+    url: "/como-limpar-o-filtro-da-rocadeira-stihl",
+    image: "/images/rocadeiras/manutencao-preventiva-rocadeira-stihl-fs-120.webp",
+    excerpt: "Aprenda como limpar o filtro da roçadeira STIHL (espuma, tecido e papel) em 5 etapas seguras sem deixar poeira entrar no carburador."
+  },
+  {
+    title: "Como Saber se a Roçadeira STIHL é Original Antes de Pagar: 5 Verificações de Bancada",
+    url: "/como-saber-se-a-rocadeira-stihl-e-original",
+    image: "/images/rocadeiras/como-saber-se-a-rocadeira-stihl-e-original.webp",
+    excerpt: "Veja como saber se a roçadeira STIHL é original pelo número de série no metal, parafusos Torx, Entrega Técnica, nota fiscal e sinais de réplica."
+  },
+  {
+    title: "Qual a Melhor Roçadeira da Husqvarna em 2026? 3 Modelos por Tipo de Uso",
+    url: "/qual-a-melhor-rocadeira-da-husqvarna",
+    image: "/images/rocadeiras/qual-a-melhor-rocadeira-da-husqvarna.webp",
+    excerpt: "Compare as roçadeiras Husqvarna 131R, 236R, 143RII, 545RX, 321C/321R e 325iR por tipo de vegetação, peso, potência e consumo."
   }
 ];
 

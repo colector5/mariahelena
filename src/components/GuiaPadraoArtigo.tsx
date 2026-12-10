@@ -72,17 +72,37 @@
  *    - O arquivo `.tsx` fica dentro da pasta da categoria em `src/components/<categoria>/NomeDoArtigo.tsx`.
  *    - A página `.astro` importa `Layout`, `Header`, `<NomeDoArtigo client:idle />` e `<ExitIntentPopup client:idle />`.
  *
- * 3. CADASTRO OBRIGATÓRIO EM `src/data/articles.ts`:
+ * 3. CADASTRO OBRIGATÓRIO EM `src/data/articles.ts` (ou `articlesrocadeiras.ts`):
  *    - Os 6 primeiros itens de `src/data/articles.ts` alimentam a Home (`/`).
  *    - Todos os itens alimentam `/blog`, as 4 páginas de categoria, `/search` e `/sitemap.xml`.
  *
  * 4. VITRINE RESUMO RESPONSIVA (ZERO SCROLL LATERAL NO CELULAR):
  *    - No mobile (`< 640px`), apenas 3 colunas visíveis: `Foto`, `Modelo / Opção` (com perfil e nota empilhados) e `Ação` (`Ver Preço`).
+ *    - Colunas extras (`Perfil Indicado` e `Nota`) DEVEM usar `hidden md:table-cell` e `hidden sm:table-cell`.
  *
- * 5. TEXTO PROFUNDO (1.200+ PALAVRAS), `<AffiliateCard />` E IMAGENS `.WEBP`:
- *    - Utilize `<AffiliateCard id="id-do-produto" />` em cada análise individual.
- *    - Converta imagens para `.webp` com `npm run optimize-images`, defina `width={800} height={533}` e `loading="lazy"`.
- *    - Inclua 2 a 5 links internos naturais para URLs reais de `src/data/articles.ts` (zero erro 404) e nunca incorpore vídeos pesados.
+ * 5. TEXTO CORRIDO LIMPO, QUEBRA A CADA PONTO FINAL E ESPAÇAMENTO OBRIGATÓRIO:
+ *    - QUEBRA DE PARÁGRAFO: A cada ponto final (`.`), DEVE haver uma quebra de parágrafo (`<p>...</p>`).
+ *    - TAMANHO CURTO: Cada parágrafo deve ter no mínimo 1 linha e no máximo 3 linhas para leitura confortável no celular.
+ *    - ZERO NEGRITO NO TEXTO CORRIDO: NÃO use palavras, termos técnicos ou nomes de produtos em negrito (`<strong>` ou `<b>`) no meio dos parágrafos. O negrito fica restrito a títulos (`h1`–`h4`), cabeçalhos de tabela (`th`), botões, badges e rótulos de Prós/Contras.
+ *    - ESPAÇAMENTO VISÍVEL: Use `mb-4` / `mb-5` ou `space-y-4` / `space-y-5` com `leading-relaxed`. NUNCA use `m-0` em parágrafos de texto corrido.
+ *
+ * 6. REDAÇÃO HUMANA, ANTI-REDUNDÂNCIA, H1 ÚNICO E INFORMATION GAIN:
+ *    - INTRODUÇÃO DIRETA DE OFICINA / CAMPO: Proibido clichês de IA ("gerar frustração", "no mundo atual", "este guia definitivo"). Vá direto ao critério técnico ou dor real na primeira frase.
+ *    - REESCRITA SEM REDUNDÂNCIA: Ao trabalhar sobre um rascunho, reescreva o texto de forma limpa e objetiva para eliminar frases repetitivas ou genéricas, mantendo integralmente as informações técnicas e a ideia original.
+ *    - H1 E TITLE 100% ÚNICOS: Sempre crie `<h1>`, `<title>` e `title` do card originais e diferentes do H1 do rascunho (mantendo a palavra-chave principal de SEO).
+ *    - REGRA DO ANO: O ano atual (ex.: `2026`) pode aparecer apenas no `<h1>` / `<title>` quando necessário; NUNCA espalhe o ano no corpo do texto, subtítulos H2/H3 ou `excerpt` do card.
+ *    - ANTI-CANIBALIZAÇÃO: Não repita o mesmo bloco mudando só a marca (use uma tabela comparativa) e não reescreva tutoriais que já têm página própria (faça resumo curto + link interno).
+ *    - ELEMENTOS OBRIGATÓRIOS DE VALOR: Inclua simulador rápido, `<AffiliateCard id="..." />` em cada modelo, ficha técnica, Prós/Contras, Tabela de Notas por Critério, seção `Melhores Marcas` (em comparativos de marcas), Dica do Especialista, Cross-Sell, FAQ em acordeão, Conclusão e `<AuthorBoxReact />`.
+ *
+ * 7. IMAGENS `.WEBP`, LCP/CLS, ACESSIBILIDADE E LINKAGEM INTERNA (ZERO 404):
+ *    - Imagens exclusivamente `.webp` (`npm run optimize-images`): Hero com `fetchPriority="high"` (sem `loading="lazy"`), imagens do corpo com `loading="lazy"` e `width={800} height={533}`, miniaturas `-thumb.webp` `60x60`, avatar do topo `32x32` com `alt="" aria-hidden="true"` quando ao lado do nome em texto. Fotos com fundo branco: `object-contain mix-blend-multiply`.
+ *    - NUNCA incorpore `<video>` nem iframes do YouTube no corpo do artigo.
+ *    - LINKAGEM INTERNA (PASSO A + PASSO B): Consulte antes `articles.ts` / `articlesrocadeiras.ts` e `src/pages/` (zero link inventado/404). Insira 2 a 5 links naturais saindo do novo artigo (Passo A) e adicione links contextuais em 1 a 2 artigos já existentes apontando para o novo artigo (Passo B, sem alterar a Home).
+ *
+ * 8. VITRINE CROSS-SELL COMPLEMENTAR (SEMPRE COM IMAGEM):
+ *    - Exiba 2 a 3 cards (`grid md:grid-cols-2` ou `grid md:grid-cols-3`) logo após os produtos principais.
+ *    - Cada card DEVE exibir: tag de benefício (`#eef2ef` / `#364D3E`), foto do produto em caixa clara com `object-contain mix-blend-multiply` (`loading="lazy"`), título, descrição curta e botão `"VER PREÇO"` (`target="_blank" rel="noopener noreferrer sponsored nofollow"`).
+ *    - Pode usar `<AffiliateCard id={...} compact badgeLabel="..." description="..." />` (que já renderiza imagem automática) ou os cards dedicados do modelo Cross-Sell abaixo.
  * ============================================================================
  */
 
@@ -162,10 +182,22 @@ export const GuiaPadraoArtigo: React.FC = () => {
     },
   ];
 
-  const crossSellIds: ProductId[] = [
-    'jogo-de-bits-parafusadeira',
-    'fita-metrica-5m-trava',
-    'nivel-de-bolha-aluminio',
+  const crossSellItems = [
+    {
+      id: 'jogo-de-bits-parafusadeira' as ProductId,
+      badge: 'Complemento Essencial',
+      description: 'Pontas magnéticas em aço resistente que evitam espanar parafusos durante montagens.',
+    },
+    {
+      id: 'fita-metrica-5m-trava' as ProductId,
+      badge: 'Medição Precisa',
+      description: 'Trena com trava firme para conferir vãos, alturas de prateleiras e espaçamento de quadros.',
+    },
+    {
+      id: 'nivel-de-bolha-aluminio' as ProductId,
+      badge: 'Alinhamento',
+      description: 'Nível compacto em alumínio para instalar nichos, suportes e jardins verticais sem desnível.',
+    },
   ];
 
   const faqData = [
@@ -469,17 +501,23 @@ export const GuiaPadraoArtigo: React.FC = () => {
         </div>
       </section>
 
-      {/* CROSS-SELL */}
+      {/* CROSS-SELL (SEMPRE COM FOTO + TAG + TÍTULO + DESCRIÇÃO + BOTÃO VER PREÇO) */}
       <section className="my-14 p-6 sm:p-8 bg-[#f6f4f0] border border-[#e5dfd6] rounded-[6px]">
         <h3 className="text-xl sm:text-2xl font-normal text-[#333533] m-0 mb-2">
           Itens Complementares para Completar Sua Caixa de Ferramentas
         </h3>
-        <p className="text-sm text-[#66615b] mb-6">
+        <p className="text-sm text-[#66615b] mb-6 leading-relaxed">
           Acessórios simples que evitam retrabalho e garantem acabamento limpo nas instalações:
         </p>
         <div className="grid md:grid-cols-3 gap-5">
-          {crossSellIds.map((pid) => (
-            <AffiliateCard key={pid} id={pid} compact />
+          {crossSellItems.map((item) => (
+            <AffiliateCard
+              key={item.id}
+              id={item.id}
+              compact
+              badgeLabel={item.badge}
+              description={item.description}
+            />
           ))}
         </div>
       </section>

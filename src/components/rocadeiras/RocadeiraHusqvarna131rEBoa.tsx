@@ -1316,7 +1316,11 @@ export const RocadeiraHusqvarna131rEBoa: React.FC = () => {
                   É a compra ideal para proprietários de chácaras, sítios, lotes urbanos e jardineiros profissionais que buscam uma roçadeira leve, econômica e que não vive parada em oficina.
                 </p>
                 <p className="text-gray-200 text-base leading-relaxed">
-                  Se você precisa manter terrenos de pequeno a médio porte limpos sem sofrer com máquinas pesadas e vibrantes, ela resolve o serviço com sobra — deixando os modelos pesados acima de 40 cc apenas para quem trabalha com desmatamento rural severo.
+                  Se você precisa manter terrenos de pequeno a médio porte limpos sem sofrer com máquinas pesadas e vibrantes, ela resolve o serviço com sobra — e se quiser comparar todas as opções da marca por faixa de uso (como a 236R e a 143RII), confira também{' '}
+                  <a href="/qual-a-melhor-rocadeira-da-husqvarna" className="text-[#4ade80] underline font-semibold hover:text-white">
+                    qual a melhor roçadeira da Husqvarna
+                  </a>
+                  .
                 </p>
               </div>
             </div>

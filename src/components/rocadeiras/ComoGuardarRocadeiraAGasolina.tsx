@@ -331,7 +331,11 @@ export const ComoGuardarRocadeiraAGasolina: React.FC = () => {
                 Com uma escova de cerdas macias (ou jato moderado de ar comprimido), retire todo o capim picado, terra seca e respingos de seiva agarrados na saia defletora, na ponteira e nas entradas de ar do retrátil.
               </p>
               <p className="mb-0 text-sm sm:text-base text-gray-700 leading-relaxed">
-                Aproveite para abrir a tampa traseira e lavar a espuma do filtro de ar com água e detergente neutro caso esteja saturada de poeira fina (deixando secar totalmente antes de recolocar), garantindo respiração limpa na próxima partida que ensinamos em{' '}
+                Aproveite para abrir a tampa traseira e{' '}
+                <a href="/como-limpar-o-filtro-da-rocadeira-stihl" className="text-[#166534] font-semibold hover:underline">
+                  lavar a espuma do filtro de ar
+                </a>{' '}
+                com água e detergente neutro caso esteja saturada de poeira fina (deixando secar totalmente antes de recolocar), garantindo respiração limpa na próxima partida que ensinamos em{' '}
                 <a href="/como-ligar-rocadeira" className={ "text-[#166534] font-semibold hover:underline" }>
                   como ligar roçadeira a gasolina
                 </a>
